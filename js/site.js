@@ -202,13 +202,13 @@
   function endQuiz() {
     clearInterval(QZ.timer); $('#quizRun').hidden = true; const end = $('#quizEnd'); end.hidden = false;
     const n = QZ.qs.length, s = QZ.score, pct = s / n;
-    const verdict = pct >= .85 ? ['Άριστα!', 'Με τέτοια ετοιμότητα, τα Πρότυπα και οι Πανελλαδικές είναι θέμα μεθόδου. Έλα να τη χτίσουμε.'] : pct >= .6 ? ['Πολύ καλά.', 'Τα βασικά είναι εκεί. Με 45΄ διαγνωστικό βλέπουμε πού χάθηκαν οι υπόλοιπες.'] : pct >= .35 ? ['Καλή αρχή.', 'Ακριβώς γι’ αυτά τα κενά υπάρχουν τα γκρουπ των 4. Κλείσε ένα δωρεάν δοκιμαστικό.'] : ['Μην αγχώνεσαι.', 'Οι ερωτήσεις ήταν από πέντε μαθήματα. Στην τάξη τα παίρνουμε ένα ένα.'];
+    const verdict = pct >= .85 ? ['Άριστα!', 'Με τέτοια ετοιμότητα, τα Πρότυπα και οι Πανελλαδικές είναι θέμα μεθόδου. Έλα να τη χτίσουμε.'] : pct >= .6 ? ['Πολύ καλά.', 'Τα βασικά είναι εκεί. Με ένα διαγνωστικό τεστ βλέπουμε πού χάθηκαν οι υπόλοιπες.'] : pct >= .35 ? ['Καλή αρχή.', 'Ακριβώς γι’ αυτά τα κενά υπάρχουν τα γκρουπ των 4. Κλείσε ένα ραντεβού γνωριμίας.'] : ['Μην αγχώνεσαι.', 'Οι ερωτήσεις ήταν από πέντε μαθήματα. Στην τάξη τα παίρνουμε ένα ένα.'];
     const best = Object.entries(QZ.bySub).filter(x => x[1][0]).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1])[0];
     $('#quizMascot').innerHTML = mascot(pct >= .6 ? 'greek' : 'book', pct >= .6 ? 'is-happy' : '');
     end.innerHTML = `<p class="eyebrow">Αποτέλεσμα</p><strong class="quiz__score">${s}<small>/${n}</small></strong><h3>${verdict[0]}</h3><p>${verdict[1]}</p>
       <div class="quiz__subs">${Object.entries(QZ.bySub).map(([k, [r, t]]) => `<span class="chip chip--light chip--${D.subjects[k][1]}">${esc(D.subjects[k][0])} ${r}/${t}</span>`).join('')}</div>
       ${best ? `<p class="note">Δυνατό σημείο: ${esc(D.subjects[best[0]][0])}.</p>` : ''}
-      <div class="quiz__cta"><a class="btn btn--primary" href="#epikoinonia">Δωρεάν διαγνωστικό ${ic('arrow')}</a><button type="button" class="btn btn--ghost" id="quizAgain">Ξανά, άλλες ερωτήσεις</button><a class="btn btn--ghost" href="#paixnidia">Τα παιχνίδια</a></div>`;
+      <div class="quiz__cta"><a class="btn btn--primary" href="#epikoinonia">Ραντεβού γνωριμίας ${ic('arrow')}</a><button type="button" class="btn btn--ghost" id="quizAgain">Ξανά, άλλες ερωτήσεις</button><a class="btn btn--ghost" href="#paixnidia">Τα παιχνίδια</a></div>`;
     $('#quizAgain').addEventListener('click', startQuiz);
   }
 
@@ -236,13 +236,13 @@
   }
   hoursStatus(); setInterval(hoursStatus, 60000);
 
-  /* ---------- Φόρμα: δοκιμαστικό ή κλήση ---------- */
+  /* ---------- Φόρμα: ραντεβού ή κλήση ---------- */
   $('#contactForm').addEventListener('submit', e => {
     e.preventDefault();
     const name = $('#fName'), phone = $('#fPhone'); let ok = true;
     for (const f of [name, phone]) { const bad = !f.value.trim(); f.classList.toggle('is-bad', bad); if (bad) ok = false; }
     if (!ok) { (name.value.trim() ? phone : name).focus(); return; }
-    const kind = $('input[name=kind]:checked').value === 'trial' ? 'δωρεάν δοκιμαστικό μάθημα' : 'να με καλέσετε για το φροντιστήριο';
+    const kind = $('input[name=kind]:checked').value === 'trial' ? 'ένα ραντεβού γνωριμίας' : 'να με καλέσετε για το φροντιστήριο';
     const text = `Καλησπέρα, θα ήθελα ${kind}.\nΤάξη: ${$('input[name=cls]:checked').value}\nΠότε βολεύει: ${$('#fWhen').value}\nΓονέας: ${name.value.trim()}\nΤηλέφωνο: ${phone.value.trim()}${$('#fMsg').value.trim() ? '\nΤι χρειάζεται: ' + $('#fMsg').value.trim() : ''}`;
     const done = $('#formDone'); done.hidden = false;
     done.innerHTML = `<strong>Το αίτημά σας είναι έτοιμο.</strong><pre>${esc(text)}</pre><div class="form__done-actions"><a class="btn btn--primary" href="mailto:${B.email}?subject=${encodeURIComponent('Αίτημα από το site')}&body=${encodeURIComponent(text)}">Αποστολή με email</a><a class="btn btn--ghost" href="https://wa.me/${B.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn btn--ghost" type="button" data-copy>Αντιγραφή</button></div>`;
@@ -346,7 +346,7 @@
     $('#classView').innerHTML = `
       <section class="cls-hero cls-hero--${c.color}"><div class="wrap cls-hero__grid">
         <div><a class="back" href="#taxeis">← Όλες οι τάξεις</a><p class="eyebrow">${esc(c.kicker)}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.intro)}</p>
-          <div class="hero__cta"><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Δοκιμαστικό μάθημα ${ic('arrow')}</a><a class="btn btn--ghost btn--lg" href="#paixe">Το κουίζ</a></div>
+          <div class="hero__cta"><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Ραντεβού γνωριμίας ${ic('arrow')}</a><a class="btn btn--ghost btn--lg" href="#paixe">Το κουίζ</a></div>
           <div class="cls-facts"><div><svg class="icon icon--${c.color}"><use href="#i-clock"/></svg><strong>${esc(c.hours.value)} ${sampleTag(c.hours.sample)}</strong><span>σε γκρουπ 1–4</span></div><div><svg class="icon icon--${c.color}"><use href="#i-calendar"/></svg><strong>Πότε</strong><span>${esc(c.when)}</span></div></div></div>
         <figure class="cls-hero__photo"><img src="${c.photo}" alt=""><div class="cls-hero__mascot">${mascot(v)}</div></figure></div></section>
       <section class="section"><div class="wrap cls-grid">
@@ -355,7 +355,7 @@
           <h2>Διαγωνίσματα</h2><p class="lead">${esc(c.tests)}</p></div>
         <aside class="cls-side"><h2>Ποια κάνει το μάθημα</h2>${teacherCard(t, true)}<a class="link" href="#omada">Όλη η ομάδα ${ic('arrow')}</a></aside></div></section>
       <section class="section section--tint curve-top curve-bottom"><div class="wrap faq"><div><p class="eyebrow">Ρωτούν οι γονείς</p><h2>Για ${esc(c.label)}</h2></div><div class="acc">${c.faq.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${esc(q)}<span class="plus"></span></summary><div class="acc__body"><p>${esc(a)}</p></div></details>`).join('')}</div></div></section>
-      <section class="section"><div class="wrap cls-next"><h2>Επόμενοι δεσμοί</h2><div class="chips">${c.links.map(l => D.classes[l].virtual ? `<a class="chip" href="#epityxies">${esc(D.classes[l].label)}</a>` : `<a class="chip" href="#${l}">${esc(D.classes[l].label)}</a>`).join('')}</div><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Κλείστε δοκιμαστικό για ${esc(c.label)} ${ic('arrow')}</a></div></section>`;
+      <section class="section"><div class="wrap cls-next"><h2>Επόμενοι δεσμοί</h2><div class="chips">${c.links.map(l => D.classes[l].virtual ? `<a class="chip" href="#epityxies">${esc(D.classes[l].label)}</a>` : `<a class="chip" href="#${l}">${esc(D.classes[l].label)}</a>`).join('')}</div><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Κλείστε ραντεβού γνωριμίας για ${esc(c.label)} ${ic('arrow')}</a></div></section>`;
     watchReveals($('#classView'));
   }
   document.addEventListener('click', e => { const a = e.target.closest('[data-cls]'); if (!a) return; const r = $$('#fCls input').find(i => i.value.startsWith(a.dataset.cls.slice(0, 4))); if (r) r.checked = true; });
