@@ -1,0 +1,521 @@
+/* Κόμβος Μάθησης · ταυτότητα από το ίδιο το λογότυπο:
+   γαλάζιο «ΚΟΜΒΟΣ», μωβ «ΜΑΘΗΣΗΣ», και τα πολύχρωμα γράμματα που πετούν από το βιβλίο.
+   Διάταξη: λευκό χαρτί, καμπύλες ζώνες χρώματος, στρογγυλεμένη γραμματοσειρά τίτλων. */
+:root{
+  --paper:#ffffff; --paper-2:#f3f7fb; --ink:#17233a; --ink-2:#51607a;
+  --blue:#1e7fc2; --blue-deep:#13395e; --violet:#5b3d99; --teal:#2a9d8f; --gold:#e0a63a; --orange:#e76f51;
+  --blue-soft:#e3f0fa; --violet-soft:#ece6f6; --teal-soft:#e0f3f0; --gold-soft:#fbf0d6; --orange-soft:#fce7e0;
+  --line:rgba(30,127,194,.16); --card:#ffffff; --on-blue:#ffffff;
+  --shadow:0 20px 50px -24px rgba(19,57,94,.35);
+  --display:"Comfortaa","Geologica",system-ui,sans-serif; --body:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:22px; --ease:cubic-bezier(.2,.7,.2,1); color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#0e1522; --paper-2:#141d2e; --ink:#eef2f8; --ink-2:#a9b4c8; --blue:#5fb0ea; --blue-deep:#0a1626; --violet:#b39ddb; --teal:#6fcdc0; --gold:#f2c15c; --orange:#f39b82;
+  --blue-soft:rgba(95,176,234,.14); --violet-soft:rgba(179,157,219,.14); --teal-soft:rgba(111,205,192,.14); --gold-soft:rgba(242,193,92,.14); --orange-soft:rgba(243,155,130,.14);
+  --line:rgba(150,190,230,.16); --card:#17213a; --on-blue:#0e1522; --shadow:0 20px 50px -24px rgba(0,0,0,.7); color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#0e1522; --paper-2:#141d2e; --ink:#eef2f8; --ink-2:#a9b4c8; --blue:#5fb0ea; --blue-deep:#0a1626; --violet:#b39ddb; --teal:#6fcdc0; --gold:#f2c15c; --orange:#f39b82;
+  --blue-soft:rgba(95,176,234,.14); --violet-soft:rgba(179,157,219,.14); --teal-soft:rgba(111,205,192,.14); --gold-soft:rgba(242,193,92,.14); --orange-soft:rgba(243,155,130,.14);
+  --line:rgba(150,190,230,.16); --card:#17213a; --on-blue:#0e1522; --shadow:0 20px 50px -24px rgba(0,0,0,.7); color-scheme:dark;}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:1.0625rem;line-height:1.6;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3,h4{font-family:var(--display);line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h2{font-size:clamp(1.8rem,1.1rem + 2.4vw,2.9rem)}
+h3{font-size:1.2rem}
+p{margin:0}
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+.skip{position:absolute;left:-999px;top:8px;background:var(--blue);color:#fff;padding:.6rem 1rem;border-radius:10px;z-index:100}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+.note{font-size:.9rem;color:var(--ink-2)}
+.tag-sample{display:inline-block;font-size:.7rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#8a5a12;background:var(--gold-soft);border:1px dashed var(--gold);padding:.1rem .45rem;border-radius:999px;vertical-align:middle;margin-left:.3rem}
+
+/* Εικονίδια κόμβων: τα χρώματα περνούν στα symbols ως custom properties (κληρονομούνται μέσα στο <use>) */
+.ic{width:1.1em;height:1.1em;flex:none;--c1:currentColor;--c2:currentColor;--c3:currentColor;--c4:currentColor;--sw:2.6}
+.icon{width:56px;height:56px;flex:none;--c1:var(--blue);--c2:var(--violet);--c3:var(--gold);--c4:var(--teal)}
+.icon--xl{width:72px;height:72px}
+.icon--blue{--c1:var(--blue)}.icon--violet{--c1:var(--violet);--c2:var(--blue)}.icon--teal{--c1:var(--teal);--c2:var(--blue)}.icon--gold{--c1:var(--gold);--c2:var(--violet)}.icon--orange{--c1:var(--orange);--c2:var(--violet)}
+.gico{--c1:var(--ink);--c2:var(--violet);--c3:var(--gold);--c4:var(--teal)}
+
+/* Κουμπιά, chips */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.25rem;border-radius:999px;font-weight:700;font-family:var(--display);text-decoration:none;border:1.5px solid transparent;cursor:pointer;font-size:.95rem;line-height:1.1;transition:transform .35s var(--ease),box-shadow .35s var(--ease),background .25s}
+.btn--lg{padding:1.05rem 1.6rem;font-size:1rem}
+.btn--primary{background:linear-gradient(135deg,var(--blue),var(--violet));color:#fff;box-shadow:0 12px 30px -14px rgba(30,127,194,.8)}
+.btn--primary:hover{transform:translateY(-2px);box-shadow:0 18px 36px -14px rgba(91,61,153,.8)}
+.btn--ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--blue);transform:translateY(-2px)}
+.btn--light{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn--light:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.link{background:none;border:0;padding:0;color:var(--blue);font:inherit;font-weight:700;cursor:pointer;display:inline-flex;gap:.4rem;align-items:center}
+.btn .ic,.link .ic{transition:transform .3s var(--ease)}.btn:hover .ic,.link:hover .ic{transform:translateX(4px)}
+.chip{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:.45rem .9rem;font-size:.9rem;font-family:var(--display);font-weight:700;cursor:pointer;transition:.25s;text-decoration:none;display:inline-flex;align-items:center}
+.chip:hover,.chip.is-picked{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.chip--light{background:var(--blue-soft);border-color:transparent;font-weight:600;font-size:.82rem;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:.5rem}
+.back{display:table;margin-bottom:1rem;text-decoration:none;font-weight:600;color:var(--ink-2)}
+.back:hover{color:var(--blue)}
+
+/* Κεφαλίδα */
+.top{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border-bottom:1px solid var(--line)}
+.top__in{display:flex;align-items:center;gap:1.5rem;min-height:74px}
+.brand img{height:46px;width:auto}
+:root[data-theme="dark"] .brand img,:root[data-theme="dark"] .foot__logo{background:#fff;padding:.3rem .6rem;border-radius:10px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand img,:root:not([data-theme="light"]) .foot__logo{background:#fff;padding:.3rem .6rem;border-radius:10px}}
+.nav{display:flex;gap:1.3rem;margin-inline:auto}
+.nav a{text-decoration:none;font-weight:600;color:var(--ink-2);position:relative;padding:.3rem 0;display:inline-flex;align-items:center;gap:.3rem}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--blue),var(--violet));transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav a:hover::after,.nav a.is-active::after{transform:scaleX(1)}
+.nav a.is-active{color:var(--ink)}
+.top__actions{display:flex;align-items:center;gap:.6rem}
+.theme{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:transparent;flex-direction:column;gap:5px;align-items:center;justify-content:center;cursor:pointer}
+.burger span{width:20px;height:2px;background:var(--ink);transition:.3s var(--ease)}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}.burger[aria-expanded="true"] span:nth-child(2){opacity:0}.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-nav{display:none;flex-direction:column;padding:.5rem 1.25rem 1.25rem;border-top:1px solid var(--line)}
+.mobile-nav a{padding:.8rem 0;text-decoration:none;font-weight:700;font-family:var(--display);border-bottom:1px solid var(--line)}
+.mobile-nav:not([hidden]){display:flex}
+.progress{height:3px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--violet),var(--gold))}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;padding:clamp(2.5rem,6vw,5rem) 0 clamp(3rem,6vw,5rem);isolation:isolate;background:radial-gradient(900px 500px at 85% 10%,var(--violet-soft),transparent 60%),radial-gradient(700px 500px at 5% 90%,var(--blue-soft),transparent 60%),var(--paper)}
+.hero__letters{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.hero__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:3rem;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--display);font-weight:700;font-size:.8rem;letter-spacing:.06em;text-transform:uppercase;color:var(--violet);margin-bottom:1rem}
+.hero__h{font-size:clamp(2.3rem,1.3rem + 4vw,4.4rem);line-height:1.05;letter-spacing:-.01em}
+.hero__brand{color:var(--blue)}
+.hero__road{color:var(--violet);display:inline-block;position:relative}
+.hero__road::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.28em;background:linear-gradient(90deg,var(--gold),var(--orange));z-index:-1;border-radius:4px;opacity:.45;transform:scaleX(0);transform-origin:left;animation:road 1.2s .6s var(--ease) forwards}
+@keyframes road{to{transform:scaleX(1)}}
+.lead{font-size:1.18rem;color:var(--ink-2);max-width:34rem;margin-top:1.4rem}
+.hero__cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem}
+.hero__proof{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.5rem;align-items:center}
+.rating{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink-2);font-size:.95rem;padding:.5rem .9rem .5rem .6rem;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+.rating strong{color:var(--ink);font-family:var(--display)}
+.stars{color:#e8a33d;letter-spacing:.08em;font-size:1rem}
+.badge{display:inline-flex;align-items:center;gap:.5rem;background:var(--card);border:1px solid var(--line);padding:.5rem .9rem;border-radius:999px;font-family:var(--display);font-weight:700;font-size:.85rem}
+.pulse{width:10px;height:10px;border-radius:50%;background:#2e9d6a;box-shadow:0 0 0 0 rgba(46,157,106,.6);animation:pulse 2s infinite}
+.badge.is-closed .pulse{background:var(--orange);animation:none}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(46,157,106,0)}}
+.hero__art{position:relative;min-height:420px}
+.hero__photo{margin:0;position:absolute;overflow:hidden;box-shadow:var(--shadow)}
+.hero__photo img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.hero__photo:first-child{left:0;top:6%;width:78%;height:72%;border-radius:40px 160px 40px 40px;border:5px solid var(--blue)}
+.hero__photo--2{right:0;bottom:0;width:34%;height:62%;border-radius:120px 120px 30px 30px;border:5px solid var(--violet)}
+.hero__photo--2 img{animation-delay:-9s}
+.hero__book{position:absolute;left:4%;bottom:0;width:120px;border-radius:18px;filter:drop-shadow(0 12px 18px rgba(0,0,0,.2));animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.hero__tag{position:absolute;right:38%;top:0;background:var(--gold);color:#2d2306;border-radius:18px;padding:.6rem .9rem;font-family:var(--display);line-height:1.15;box-shadow:var(--shadow);transform:rotate(-4deg)}
+.hero__tag strong{display:block;font-size:1.1rem}.hero__tag span{font-size:.75rem;font-weight:600}
+
+/* Αριθμοί */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.5rem}
+.stat{padding:1.3rem 1.4rem;border-radius:var(--r);background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:.2rem}
+.stat strong{font-family:var(--display);font-size:2.1rem;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stat:nth-child(1) strong{color:var(--gold)}.stat:nth-child(2) strong{color:var(--blue)}.stat:nth-child(3) strong{color:var(--violet)}.stat:nth-child(4) strong{color:var(--teal)}
+.stat span:last-child{color:var(--ink-2);font-size:.93rem}
+
+/* Ενότητες και καμπύλες */
+.section{padding:clamp(4rem,8vw,7rem) 0;position:relative}
+.section--tint{background:var(--paper-2)}
+.section--gold{background:var(--gold-soft)}
+.section--blue{background:linear-gradient(160deg,var(--blue-deep),#1e3f6b 60%,#3b2a66);color:#eef2f8}
+.section--navy{background:var(--blue-deep);color:#eef2f8}
+.section--blue h2,.section--navy h2{color:#fff}
+.section--blue .eyebrow,.section--navy .eyebrow{color:var(--gold)}
+.section--blue .sub,.section--navy .sub{color:#c6d0e2}
+.curve-top{position:relative;margin-top:60px}.curve-top::before{content:"";position:absolute;left:-10%;right:-10%;top:-70px;height:140px;background:inherit;border-radius:50% 50% 0 0/100% 100% 0 0;pointer-events:none}
+.curve-bottom{position:relative;margin-bottom:60px}.curve-bottom::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-70px;height:140px;background:inherit;border-radius:0 0 50% 50%/0 0 100% 100%;pointer-events:none}
+.curve-top>.wrap,.curve-bottom>.wrap{position:relative;z-index:1}
+.section__head{max-width:48rem;margin:0 auto 3rem;text-align:center}
+.section__head--row{max-width:none;display:flex;justify-content:space-between;align-items:end;gap:2rem;text-align:left}
+.sub{color:var(--ink-2);font-size:1.08rem;margin-top:1rem}
+
+/* Γράφημα */
+.graph{display:grid;grid-template-columns:1.2fr .8fr;gap:1.5rem}
+.graph__stage{position:relative;background:var(--card);border:1px solid var(--line);border-radius:28px;min-height:420px;overflow:hidden;box-shadow:var(--shadow);background-image:radial-gradient(var(--line) 1px,transparent 1px);background-size:22px 22px}
+.graph__stage svg{width:100%;height:100%;min-height:420px;display:block;touch-action:none}
+.graph__hint{position:absolute;right:1rem;bottom:1rem;font-size:.8rem;color:var(--ink-2);background:var(--paper);padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);pointer-events:none;transition:opacity .5s}
+.graph__hint.is-gone{opacity:0}
+.gnode{cursor:grab}.gnode:active{cursor:grabbing}
+.gnode circle.ring{fill:var(--card);stroke-width:3;transition:stroke-width .25s}
+.gnode.is-active circle.ring{stroke-width:6;filter:drop-shadow(0 8px 14px rgba(0,0,0,.18))}
+.gnode .halo{fill:none;stroke-width:2;opacity:0}
+.gnode.is-active .halo{opacity:.5;animation:halo 1.8s ease-out infinite}
+@keyframes halo{from{r:34;opacity:.6}to{r:54;opacity:0}}
+.gnode text{font-family:var(--display);font-weight:700;font-size:13px;fill:var(--ink);text-anchor:middle;pointer-events:none;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.gedge{stroke:var(--line);stroke-width:2;transition:.3s}.gedge.is-lit{stroke:var(--gold);stroke-width:3.5}
+.gedge-dash{stroke:var(--violet);stroke-width:3.5;stroke-dasharray:6 14;opacity:0;animation:dash 1.2s linear infinite}.gedge-dash.is-lit{opacity:.9}
+@keyframes dash{to{stroke-dashoffset:-20}}
+.graph__panel{background:linear-gradient(160deg,var(--blue-deep),#2b2250);color:#eef2f8;border-radius:28px;padding:2rem;display:flex;flex-direction:column;gap:.7rem;position:relative;overflow:hidden}
+.graph__panel::before{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(224,166,58,.4),transparent 70%)}
+.graph__panel .icon{--c1:#fff}
+.graph__kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);font-weight:700;font-family:var(--display)}
+.graph__panel h3{font-size:1.8rem;color:#fff}.graph__panel p{color:#c6d0e2}
+.graph__list{margin:0;padding:0;list-style:none;display:grid;gap:.35rem;color:#e6ebf5;font-size:.95rem}
+.graph__list li{display:flex;gap:.5rem}.graph__list li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:.55rem}
+.graph__seats{font-size:.92rem}.graph__seats b{color:var(--gold);font-size:1.2rem;font-family:var(--display)}
+.graph__links-label{font-size:.78rem;color:#9aa6bf;margin-top:.3rem}
+.graph__panel .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25);color:#fff}.graph__panel .chip:hover{background:#fff;color:var(--blue-deep)}
+.graph__panel .btn--light{align-self:start;margin-top:auto}
+.fade-swap{animation:swap .4s var(--ease)}
+@keyframes swap{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Επιτυχίες */
+.success{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.suc{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;align-items:center;text-align:center;gap:.7rem;backdrop-filter:blur(8px)}
+.suc__year{font-family:var(--display);font-weight:700;color:var(--gold);font-size:.9rem;letter-spacing:.04em}
+.suc__txt{color:#dbe2ef;font-size:.95rem}
+.suc__schools{display:flex;flex-wrap:wrap;gap:.3rem;justify-content:center}.suc__schools span{font-size:.75rem;padding:.2rem .55rem;border-radius:999px;background:rgba(255,255,255,.1)}
+.suc__big{font-family:var(--display);font-size:3.4rem;line-height:1;color:#fff}.suc__big small{font-size:1.4rem;color:#c6d0e2}
+.suc--quote{justify-content:center;background:linear-gradient(140deg,rgba(224,166,58,.3),rgba(255,255,255,.05))}
+.suc--quote p{font-family:var(--display);font-weight:700;font-size:1.2rem;color:#fff}.suc--quote footer{font-size:.85rem;color:#c6d0e2}
+.ring{position:relative;width:130px;height:130px;display:grid;place-items:center}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke:rgba(255,255,255,.15);stroke-width:10}
+.ring .ring__val{stroke:var(--gold);stroke-linecap:round;stroke-dasharray:var(--p) 100;transition:stroke-dasharray 1.4s var(--ease)}
+.ring strong{font-family:var(--display);font-size:1.9rem;color:#fff;position:relative}.ring strong small{font-size:1rem;color:#c6d0e2}
+.ring--sm{width:110px;height:110px}.ring--sm strong{font-size:1.5rem}
+.pc .ring circle{stroke:var(--line)}.pc .ring .ring__val{stroke:var(--teal)}.pc .ring strong{color:var(--ink)}.pc .ring strong small{color:var(--ink-2)}
+
+/* Μέθοδος, υπηρεσίες */
+.cards4,.services{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem}
+.card,.svc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.7rem;transition:transform .35s var(--ease),box-shadow .35s;position:relative;overflow:hidden}
+.card:hover,.svc:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+.card p,.svc p{color:var(--ink-2);font-size:.95rem}
+.svc::after{content:"";position:absolute;right:-40%;bottom:-50%;width:170px;height:170px;border-radius:50%;background:var(--blue-soft);transition:transform .5s var(--ease)}
+.svc:nth-child(4n+2)::after{background:var(--violet-soft)}.svc:nth-child(4n+3)::after{background:var(--gold-soft)}.svc:nth-child(4n)::after{background:var(--teal-soft)}
+.svc:hover::after{transform:scale(1.6)}.svc>*{position:relative;z-index:1}
+
+/* Καθηγήτριες */
+.teachers{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.teacher{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:.9rem;transition:transform .35s var(--ease),box-shadow .35s}
+.teacher:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.teacher__head{display:flex;gap:1rem;align-items:center}
+.teacher__role{color:var(--ink-2);font-size:.9rem}
+.teacher__quote{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--violet);line-height:1.4}
+.teacher__facts{margin:0;display:grid;gap:.4rem;font-size:.92rem}.teacher__facts div{display:grid;grid-template-columns:80px 1fr;gap:.5rem}.teacher__facts dt{color:var(--ink-2)}.teacher__facts dd{margin:0}
+.teacher__bio{color:var(--ink-2);font-size:.95rem}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700;font-size:1.1rem;position:relative;overflow:hidden}
+.avatar svg{position:absolute;inset:0;width:100%;height:100%;fill:rgba(255,255,255,.35);stroke:rgba(255,255,255,.35);stroke-width:1.5}
+.avatar--blue{background:var(--blue)}.avatar--violet{background:var(--violet)}.avatar--teal{background:var(--teal)}.avatar--orange{background:var(--orange)}.avatar--gold{background:var(--gold)}
+.review .avatar{width:46px;height:46px;font-size:.85rem}
+
+/* Ιστορίες */
+.stories{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.story{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .35s var(--ease),box-shadow .35s}
+.story:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.story figure{margin:0;aspect-ratio:16/10;overflow:hidden}.story img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.story:hover img{transform:scale(1.05)}
+.story__body{padding:1.4rem;display:flex;flex-direction:column;gap:.9rem}
+.story__ba{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem;align-items:center;font-size:.9rem}
+.story__ba span{display:block;font-family:var(--display);font-weight:700;font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-2)}
+.story__ba div:last-child span{color:var(--teal)}.story__ba .ic{color:var(--gold);width:1.4em;height:1.4em}
+.story blockquote{margin:0;color:var(--ink-2);font-size:.95rem;border-left:3px solid var(--gold);padding-left:.8rem}.story blockquote footer{font-size:.8rem;margin-top:.3rem;color:var(--violet);font-weight:600}
+
+/* Φόρμα */
+.ticks{list-style:none;margin:1.5rem 0 0;padding:0;display:grid;gap:.6rem}.ticks li{display:flex;gap:.6rem;align-items:center}.ticks .ic{color:var(--teal);width:1.4em;height:1.4em}
+.form{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:2rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:1.1rem}
+.form h3{font-size:1.4rem}
+.field{display:flex;flex-direction:column;gap:.45rem;min-width:0}
+.field2{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.field label,.field .label{font-weight:700;font-size:.9rem;font-family:var(--display)}
+.field input,.field textarea,.field select,#parentForm input{width:100%;font:inherit;padding:.8rem .95rem;border-radius:12px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field textarea:focus,#parentForm input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-soft)}
+.field input.is-bad{border-color:#c0392b}
+.seg{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:block;text-align:center;padding:.65rem .4rem;border-radius:12px;border:1.5px solid var(--line);cursor:pointer;font-size:.85rem;font-weight:600;transition:.2s}
+.seg input:checked+label{background:var(--blue);color:var(--on-blue);border-color:var(--blue)}
+.seg input:focus-visible+label{outline:3px solid var(--gold);outline-offset:2px}
+.form__note{font-size:.82rem;color:var(--ink-2)}
+.form__done{background:var(--paper-2);border-radius:16px;padding:1.2rem;display:grid;gap:.8rem}
+.form__done pre{white-space:pre-wrap;font:inherit;font-size:.9rem;background:var(--card);padding:.9rem;border-radius:10px;border:1px solid var(--line);margin:0}
+.form__done-actions{display:flex;flex-wrap:wrap;gap:.5rem}.form__done .btn{padding:.65rem 1rem;font-size:.9rem}
+.err{color:#c0392b;font-weight:600}
+
+/* Instagram, χώροι */
+.insta{display:grid;grid-template-columns:repeat(6,1fr);gap:.8rem;margin-bottom:1.5rem}
+.ig{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:1;display:block;background:var(--card)}
+.ig img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.ig:hover img{transform:scale(1.08)}
+.ig span{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .7rem .6rem;background:linear-gradient(transparent,rgba(10,22,38,.8));color:#fff;font-size:.8rem;font-weight:600;display:flex;gap:.4rem;align-items:center}
+.rooms{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.gal{position:relative;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:zoom-in;background:var(--card);aspect-ratio:4/5}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}.gal:hover img{transform:scale(1.06)}
+.gal span{position:absolute;left:.7rem;bottom:.7rem;background:rgba(10,22,38,.75);color:#fff;padding:.3rem .7rem;border-radius:999px;font-size:.8rem;font-family:var(--display);font-weight:700}
+
+/* Κριτικές */
+.rev-nav{display:flex;gap:.5rem}
+.rev-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.3);background:transparent;color:#fff;font-size:1.2rem;cursor:pointer;transition:.25s}
+.rev-nav button:hover{background:#fff;color:var(--blue-deep)}
+.reviews{display:flex;gap:1.2rem;overflow-x:auto;scroll-snap-type:x mandatory;padding:.5rem .2rem 1.5rem;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent}
+.reviews>*{min-width:0;flex:0 0 min(380px,85%);scroll-snap-align:start}
+.review{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:1.6rem;display:flex;flex-direction:column;gap:1rem}
+.review p{color:#dbe2ef;font-size:.98rem;flex:1}.review footer{display:flex;align-items:center;gap:.8rem}.review small{display:block;color:#9aa6bf;font-size:.85rem}
+.review--more{align-items:start;justify-content:center;background:linear-gradient(140deg,rgba(224,166,58,.25),rgba(255,255,255,.04))}.review--more h3{color:#fff;font-size:1.5rem}
+
+/* FAQ */
+.faq{display:grid;grid-template-columns:.8fr 1.2fr;gap:3rem;align-items:start}
+.acc details{border-bottom:1px solid var(--line)}
+.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-family:var(--display);font-weight:700;font-size:1.05rem}
+.acc summary::-webkit-details-marker{display:none}
+.plus{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--gold);position:relative;transition:.3s var(--ease)}
+.plus::before,.plus::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:var(--ink);translate:-50% -50%;transition:.3s}.plus::after{rotate:90deg}
+details[open] .plus{background:var(--violet);border-color:var(--violet);rotate:45deg}details[open] .plus::before,details[open] .plus::after{background:#fff}
+.acc__body{padding:0 0 1.2rem;color:var(--ink-2);max-width:40rem}
+
+/* Νέα */
+.news{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+.news__item{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.5rem;display:flex;flex-direction:column;gap:.6rem;transition:transform .35s var(--ease),box-shadow .35s}
+.news__item:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.news__item time{font-size:.78rem;color:var(--violet);font-weight:700;font-family:var(--display);letter-spacing:.04em;text-transform:uppercase}
+.news__item p{color:var(--ink-2);flex:1}
+.news__item--art{color:#fff;border:0}.news__item--art p{color:rgba(255,255,255,.82)}.news__item--art time,.news__item--art .link{color:#fff}
+.news__item--violet{background:linear-gradient(160deg,#6a4aa8,#352457)}.news__item--teal{background:linear-gradient(160deg,#2f9c8f,#1b5b55)}.news__item--gold{background:linear-gradient(160deg,#d59a2e,#7a5410)}
+
+/* Επικοινωνία */
+.section--contact{background:radial-gradient(900px 500px at 10% 0%,var(--violet-soft),transparent 60%),var(--paper-2)}
+.contact{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:start}
+.contact__list{list-style:none;margin:1.8rem 0 0;padding:0;display:grid;gap:.9rem}
+.contact__list li{display:flex;gap:.9rem;align-items:center}.contact__list .icon{width:44px;height:44px}
+.contact__list a{text-decoration:none}.contact__list a:hover strong{color:var(--blue)}.contact__list small{display:block;color:var(--ink-2);font-size:.85rem}
+.hours{margin-top:2rem;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.3rem 1.5rem}
+.hours__head{display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem;font-family:var(--display)}
+.hours__status{font-size:.82rem;font-weight:700;padding:.3rem .7rem;border-radius:999px;background:var(--teal-soft);color:#1a6b60}.hours__status.is-closed{background:var(--orange-soft);color:#9a4a2e}
+.hours dl{margin:0;display:grid;gap:.25rem}.hours dl div{display:flex;justify-content:space-between;padding:.3rem .6rem;border-radius:8px;font-variant-numeric:tabular-nums}
+.hours dl div.is-today{background:var(--paper-2);font-weight:700}.hours dl div.is-today dt::after{content:" · σήμερα";color:var(--gold);font-size:.8rem}
+.hours dt{color:var(--ink-2)}.hours dl div.is-today dt{color:var(--ink)}.hours dd{margin:0}
+
+/* Σελίδα τάξης */
+.cls-hero{padding:clamp(2rem,5vw,4rem) 0;background:var(--paper-2);position:relative;overflow:hidden}
+.cls-hero--teal{background:linear-gradient(160deg,var(--teal-soft),var(--paper))}.cls-hero--blue{background:linear-gradient(160deg,var(--blue-soft),var(--paper))}.cls-hero--violet{background:linear-gradient(160deg,var(--violet-soft),var(--paper))}.cls-hero--gold{background:linear-gradient(160deg,var(--gold-soft),var(--paper))}
+.cls-hero__grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center}
+.cls-hero h1{font-size:clamp(2rem,1.2rem + 3vw,3.6rem)}
+.cls-facts{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
+.cls-facts div{display:grid;grid-template-columns:auto 1fr;gap:.2rem .8rem;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:.8rem 1rem}
+.cls-facts .icon{grid-row:span 2;width:40px;height:40px}.cls-facts strong{font-family:var(--display);font-size:.95rem}.cls-facts span{font-size:.82rem;color:var(--ink-2)}
+.cls-hero__photo{margin:0;position:relative}.cls-hero__photo img{border-radius:40px 160px 40px 40px;aspect-ratio:4/3;object-fit:cover;box-shadow:var(--shadow)}
+.cls-hero__ico{position:absolute;left:-16px;bottom:-16px;background:var(--card);border-radius:50%;padding:12px;box-shadow:var(--shadow)}
+.cls-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:3rem;align-items:start}
+.cls-grid h2{font-size:1.5rem;margin:2.2rem 0 .9rem}.cls-grid h2:first-child{margin-top:0}
+.syllabus{list-style:none;margin:0;padding:0;display:grid;gap:.8rem;counter-reset:s}
+.syllabus li{display:grid;grid-template-columns:40px 1fr;gap:.2rem 1rem;counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem}
+.syllabus li::before{content:counter(s);grid-row:span 2;width:36px;height:36px;border-radius:50%;background:var(--violet);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:700}
+.syllabus strong{font-family:var(--display)}.syllabus p{color:var(--ink-2);font-size:.95rem}
+.cls-side{position:sticky;top:96px;display:grid;gap:.6rem}.cls-side h2{font-size:1.2rem;margin:1rem 0 .4rem}.cls-side .teacher{padding:1.2rem}
+.slots{display:grid;gap:.5rem}
+.cls-next{text-align:center;display:grid;gap:1.2rem;justify-items:center}.cls-next .chips{justify-content:center}
+
+/* Περιοχή γονέων */
+.parents__login{max-width:36rem;margin:0 auto;text-align:center;display:grid;gap:1rem;justify-items:center}
+.parents__login h1{font-size:clamp(1.8rem,1.2rem + 2vw,2.6rem)}
+#parentForm{width:100%;max-width:26rem;display:grid;gap:.4rem;text-align:left;margin-top:.5rem}
+#parentForm label{font-weight:700;font-family:var(--display);font-size:.9rem}
+#parentForm .field2{grid-template-columns:1fr auto}
+.demo-note{font-size:.88rem;color:var(--ink-2);background:var(--gold-soft);border-radius:14px;padding:.8rem 1rem;max-width:36rem}
+.pc-head{display:flex;justify-content:space-between;align-items:start;gap:1rem;flex-wrap:wrap;margin-bottom:1.5rem}
+.pc-grid{display:grid;grid-template-columns:1.4fr .6fr;gap:1.2rem;margin-bottom:1.5rem}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.4rem;display:grid;gap:.8rem;align-content:start}
+.pc--wide{grid-column:1/-1}.pc h2{font-size:1.1rem}
+.chart svg{width:100%;height:auto}.chart .grid{stroke:var(--line);stroke-width:1}.chart .ax{fill:var(--ink-2);font-size:9px;text-anchor:end}.chart .ax--x{text-anchor:middle}
+.chart .line{fill:none;stroke:var(--blue);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.chart .pt{fill:var(--violet);stroke:var(--card);stroke-width:2}.chart .val{fill:var(--ink);font-size:10px;font-weight:700;text-anchor:middle}
+.pc-sum{font-size:.92rem;color:var(--ink-2)}.pc-sum b{color:var(--ink)}
+.notes{list-style:none;margin:0;padding:0;display:grid;gap:.6rem}.notes li{display:grid;grid-template-columns:60px 110px 1fr;gap:.8rem;padding:.7rem .9rem;background:var(--paper-2);border-radius:12px;font-size:.93rem}.notes time{color:var(--ink-2)}.notes p{color:var(--ink-2)}
+.ann{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}.ann li{display:flex;gap:.6rem;align-items:center}.ann .ic{color:var(--violet)}
+
+/* Υποσέλιδο, κινητή μπάρα, modal */
+.foot{background:var(--blue-deep);color:#c6d0e2;padding:4rem 0 1.5rem;position:relative;margin-top:80px}
+.foot::before{content:"";position:absolute;left:-10%;right:-10%;top:-70px;height:140px;background:var(--blue-deep);border-radius:50% 50% 0 0/100% 100% 0 0}
+.foot>.wrap{position:relative}
+.foot__logo{height:52px;width:auto;background:#fff;padding:.3rem .6rem;border-radius:10px;margin-bottom:.8rem}
+.foot__slogan{font-family:var(--display);font-weight:700;color:#fff;margin-bottom:.4rem}
+.foot h4{color:#fff;margin-bottom:.6rem;font-size:1rem}.foot__grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}.foot p{font-size:.95rem;line-height:1.8}
+.foot a{color:#eef2f8;text-decoration:none}.foot a:hover{color:var(--gold)}
+.foot__bottom{display:flex;justify-content:space-between;margin-top:3rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.1);font-size:.85rem}
+.callbar{display:none;position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.6rem .9rem calc(.6rem + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 85%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);gap:.6rem}
+.callbar .btn{flex:1;justify-content:center}
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:1rem}.modal[hidden]{display:none}
+.modal__back{position:absolute;inset:0;background:rgba(10,16,30,.6);backdrop-filter:blur(6px)}
+.modal__box{position:relative;background:var(--card);color:var(--ink);border-radius:24px;max-width:720px;width:100%;max-height:90vh;overflow:auto;padding:2rem;box-shadow:var(--shadow);animation:swap .35s var(--ease)}
+.modal__box img{border-radius:16px;max-height:70vh;object-fit:contain;margin:0 auto}.modal__box h3{font-size:1.5rem;margin-bottom:.6rem}
+.modal__box time{color:var(--violet);font-weight:700;font-size:.8rem;font-family:var(--display);text-transform:uppercase}.modal__box p{color:var(--ink-2);margin-top:.8rem}.modal__box ul{color:var(--ink-2);margin:.8rem 0 0 1.2rem;padding:0}
+.modal__x{position:absolute;right:.9rem;top:.9rem;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--paper);font-size:1.4rem;cursor:pointer;color:var(--ink);line-height:1}
+
+/* Εμφανίσεις */
+.reveal{opacity:1;transform:none}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .reveal.is-in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.js .reveal{opacity:1;transform:none}}
+
+/* Αποκρίσιμη διάταξη */
+@media (max-width:1100px){
+  .nav{display:none}.burger{display:flex}.top__tel{display:none}
+  .cards4,.services,.success{grid-template-columns:repeat(2,1fr)}
+  .teachers,.stories,.news{grid-template-columns:repeat(2,1fr)}
+  .sched{grid-template-columns:repeat(3,1fr)}.insta{grid-template-columns:repeat(3,1fr)}
+  .foot__grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .hero__grid,.cls-hero__grid{grid-template-columns:1fr;gap:2rem}
+  .hero__art{min-height:min(80vw,420px)}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .graph,.wres,.booking,.contact,.faq,.cls-grid,.pc-grid{grid-template-columns:1fr}
+  .graph__stage{min-height:360px}
+  .section__head--row{flex-direction:column;align-items:start}
+  .callbar{display:flex}body{padding-bottom:72px}.top__actions .btn--primary{display:none}
+  .curve-top::before,.foot::before{top:-36px;height:72px}.curve-bottom::after{bottom:-36px;height:72px}.curve-top{margin-top:30px}.curve-bottom{margin-bottom:30px}.foot{margin-top:40px}
+  .cls-side{position:static}.rooms{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:560px){
+  .cards4,.services,.success,.teachers,.stories,.news,.foot__grid,.sched{grid-template-columns:1fr}
+  .insta{grid-template-columns:repeat(2,1fr)}
+  .stats{gap:.7rem}.stat strong{font-size:1.6rem}
+  .hero__cta .btn{width:100%;justify-content:center}
+  .seg{grid-template-columns:1fr 1fr}.field2{grid-template-columns:1fr}
+  .form,.graph__panel,.wizard{padding:1.3rem}.modal__box{padding:1.4rem}
+  .wizard__steps{gap:.8rem;font-size:.8rem}
+  .notes li{grid-template-columns:1fr}
+  .hero__tag{right:auto;left:0;top:-6px;font-size:.9rem}
+}
+
+/* ---------- Θεματικές λεπτομέρειες ανά μάθημα ---------- */
+/* Χημεία: το μόριο */
+.section--chem{background:radial-gradient(circle at 15% 20%,var(--teal-soft),transparent 35%),var(--paper)}
+.formula{font-family:var(--display);background:var(--teal-soft);color:var(--teal);padding:.15rem .5rem;border-radius:8px;letter-spacing:.02em}
+.formula sub{font-size:.65em}
+.gnode .orbit{fill:none;stroke-width:1.5;stroke-dasharray:3 7;opacity:.55;transform-origin:center;animation:spin 14s linear infinite}
+.gnode:nth-child(2n) .orbit{animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.graph__when{display:flex;gap:.5rem;align-items:center;font-size:.9rem;color:#e6ebf5}.graph__when .ic{color:var(--gold);flex:none}
+
+/* Παίξε: μασκότ και κουίζ */
+.section--play{background:linear-gradient(160deg,var(--violet-soft),var(--blue-soft))}
+.play{display:grid;grid-template-columns:.85fr 1.15fr;gap:3rem;align-items:center}
+.play__more{margin-top:1.2rem;font-size:.95rem}.play__more a{color:var(--violet);font-weight:700;text-decoration:none}
+.mascot-wrap{width:150px;height:155px;margin-bottom:.5rem}.mascot-wrap--lg{width:220px;height:228px;margin:0}
+.mascot{width:100%;height:100%;overflow:visible}
+.mascot__body{transform-origin:60px 74px;animation:breathe 4s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.03) translateY(-2px)}}
+.mascot__ant{transform-origin:60px 40px;animation:sway 5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.mascot__eyes{animation:blink 5s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.mascot__eyes{transform-origin:60px 68px}
+.mascot.is-happy .mascot__mouth{d:path("M48 82q12 14 24 0")}
+.mascot.is-happy .mascot__body{animation:hop .6s ease-out}
+@keyframes hop{0%{transform:translateY(0)}40%{transform:translateY(-14px) scale(1.04)}100%{transform:translateY(0)}}
+.mascot.is-sad .mascot__mouth{d:path("M50 88q10 -7 20 0")}
+.mascot.is-sad .mascot__body{animation:shake .5s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.mascot__orbit{transform-origin:60px 72px;animation:spin 8s linear infinite}
+.mascot__sat{transform-origin:60px 72px;animation:spin 8s linear infinite}
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:30px;padding:clamp(1.4rem,3vw,2.2rem);box-shadow:var(--shadow);min-height:380px;display:flex;flex-direction:column;justify-content:center}
+.quiz__start{display:grid;gap:1.2rem;justify-items:start}
+.quiz__chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip--violet{background:var(--violet-soft);color:var(--violet)}.chip--blue{background:var(--blue-soft);color:var(--blue)}.chip--teal{background:var(--teal-soft);color:var(--teal)}.chip--orange{background:var(--orange-soft);color:var(--orange)}.chip--gold{background:var(--gold-soft);color:#8a5a12}
+.quiz__bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:.6rem}
+.quiz__subj{cursor:default}
+.quiz__timer{font-family:var(--display);font-weight:700;font-size:1.6rem;font-variant-numeric:tabular-nums;color:var(--blue)}.quiz__timer.is-low{color:var(--orange);animation:pulse-t .5s infinite alternate}
+@keyframes pulse-t{to{transform:scale(1.15)}}
+.quiz__track{height:6px;background:var(--paper-2);border-radius:6px;overflow:hidden;margin-bottom:1.2rem}.quiz__track span{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--blue),var(--violet));transition:width 1s linear}
+.quiz__q{font-family:var(--display);font-weight:700;font-size:1.3rem;margin-bottom:1rem;animation:swap .3s var(--ease)}
+.quiz__a{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.quiz__a button{font:inherit;font-weight:600;text-align:left;padding:.9rem 1rem;border-radius:14px;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;transition:.2s}
+.quiz__a button:hover{border-color:var(--blue);transform:translateY(-2px)}
+.quiz__a button.is-right{background:var(--teal-soft);border-color:var(--teal)}.quiz__a button.is-wrong{background:var(--orange-soft);border-color:var(--orange)}
+.quiz__a.is-locked button{pointer-events:none}
+.quiz__n{margin-top:.9rem;font-size:.85rem;color:var(--ink-2)}
+.quiz__end{display:grid;gap:.7rem;justify-items:start;animation:swap .5s var(--ease)}
+.quiz__score{font-family:var(--display);font-size:3.4rem;line-height:1;color:var(--blue)}.quiz__score small{font-size:1.4rem;color:var(--ink-2)}
+.quiz__subs{display:flex;flex-wrap:wrap;gap:.4rem}.quiz__cta{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.5rem}
+
+/* Αρχαία: μαίανδρος */
+.meander{height:14px;margin-bottom:2rem;background:
+  linear-gradient(90deg,var(--gold) 2px,transparent 2px) 0 0/14px 14px,
+  linear-gradient(0deg,var(--gold) 2px,transparent 2px) 0 0/14px 14px;opacity:.35;mask:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+.meander--bottom{margin:1.5rem 0 0}
+.section--greek .review p::first-letter{font-family:var(--display);font-size:2.2em;float:left;line-height:.9;margin:.05em .15em 0 0;color:var(--gold)}
+.section--greek .review--more h3::first-letter{all:unset}
+
+/* Φυσική: εκκρεμές */
+.hours{position:relative;overflow:hidden}
+.pendulum{position:absolute;right:1rem;top:.4rem;width:40px;height:80px;opacity:.7;transform-origin:50% 3%;animation:swing 2.4s ease-in-out infinite alternate;stroke:var(--blue);stroke-width:2;fill:var(--blue)}
+.pendulum__bob{fill:var(--gold)}
+@keyframes swing{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
+.hours__law{font-size:.78rem;color:var(--ink-2);margin-top:.8rem;font-style:italic}
+.seg--2{grid-template-columns:1fr 1fr}
+.field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink-2) 50%),linear-gradient(135deg,var(--ink-2) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.field label small{font-weight:400;color:var(--ink-2)}
+
+/* Σελίδες: επικεφαλίδες με θέμα */
+.page-hero{padding:clamp(2rem,5vw,4rem) 0 clamp(2rem,4vw,3rem);position:relative;overflow:hidden}
+.page-hero h1{font-size:clamp(2rem,1.2rem + 3vw,3.6rem);max-width:22ch}
+.page-hero .sub{max-width:46rem}
+.page-hero__row{display:grid;grid-template-columns:1fr auto;gap:2rem;align-items:center}
+.page-hero--math{background:linear-gradient(var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,var(--line) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(160deg,var(--violet-soft),var(--paper) 70%)}
+.page-hero--bio{background:linear-gradient(160deg,var(--orange-soft),var(--paper) 70%)}
+.page-hero--geo{background:radial-gradient(circle at 90% 20%,var(--teal-soft) 0 60px,transparent 61px),radial-gradient(circle at 80% 80%,var(--gold-soft) 0 40px,transparent 41px),linear-gradient(160deg,var(--blue-soft),var(--paper) 70%)}
+.page-hero--greek{background:linear-gradient(160deg,var(--gold-soft),var(--paper) 70%)}
+.page-hero--play{background:linear-gradient(160deg,var(--violet-soft),var(--blue-soft))}
+.dna{width:100%;max-width:640px;height:auto;margin-top:1.5rem;animation:dnaFloat 6s ease-in-out infinite}
+@keyframes dnaFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.curve-chart{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:1rem 1.5rem;margin-bottom:1.5rem}
+.curve-chart svg{width:100%;height:auto;max-height:220px}
+.curve-chart .grid{stroke:rgba(255,255,255,.15)}.curve-chart .ax{fill:#c6d0e2;font-size:11px;text-anchor:end}.curve-chart .ax--x{text-anchor:middle}
+.curve-chart .fx{fill:var(--gold);font-family:var(--display);font-weight:700;font-size:16px;font-style:italic}
+.curve-chart .line{fill:none;stroke:var(--gold);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1000;animation:draw 2s var(--ease) forwards}
+@keyframes draw{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.curve-chart .pt{fill:#fff;stroke:var(--gold);stroke-width:3}.curve-chart .val{fill:#fff;font-weight:700;font-size:14px;text-anchor:middle;font-family:var(--display)}
+.countdown{display:flex;align-items:center;gap:.8rem;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.8rem 1.2rem}
+.countdown strong{font-family:var(--display);font-size:2.2rem;color:var(--violet);line-height:1}.countdown span{font-size:.9rem;line-height:1.3}.countdown small{display:block;font-size:.72rem;color:var(--ink-2)}
+
+/* Περιοδικός πίνακας */
+.ptable{display:grid;grid-template-columns:repeat(18,1fr);gap:4px}
+.ptable__say{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:.9rem 1.2rem;max-width:26rem;display:grid;gap:.2rem;border-left:4px solid var(--teal)}
+.ptable__say strong{font-family:var(--display)}.ptable__say span{font-size:.9rem;color:var(--ink-2)}
+.el{display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:1;border-radius:8px;border:1px solid transparent;background:var(--paper-2);color:var(--ink);font:inherit;cursor:pointer;padding:2px;transition:.2s;position:relative;line-height:1}
+.el small{font-size:.55rem;color:var(--ink-2);position:absolute;top:3px;left:4px}.el b{font-family:var(--display);font-size:clamp(.7rem,1.3vw,1.05rem)}.el span{font-size:.5rem;color:var(--ink-2);display:none}
+.el:hover,.el.is-on{transform:scale(1.12);z-index:2;box-shadow:var(--shadow);border-color:var(--ink)}
+.el--alk{background:var(--orange-soft)}.el--alke{background:var(--gold-soft)}.el--trans{background:var(--blue-soft)}.el--non{background:var(--teal-soft)}.el--hal{background:var(--violet-soft)}.el--noble{background:#f3e0fa}.el--metal2{background:#eef3d8}.el--post{background:#e6e8ee}
+:root[data-theme="dark"] .el--noble{background:rgba(190,120,220,.18)}:root[data-theme="dark"] .el--metal2{background:rgba(180,200,90,.15)}:root[data-theme="dark"] .el--post{background:rgba(255,255,255,.08)}
+.el--gap{aspect-ratio:auto;background:transparent;cursor:default;align-items:start;justify-content:start;text-align:left}.el--gap span{display:block;font-size:.8rem;color:var(--ink-2)}.el--gap:hover{transform:none;box-shadow:none;border-color:transparent}
+
+/* Εργαστήρι βολής */
+.lab{display:grid;grid-template-columns:.8fr 1.2fr;gap:2.5rem;align-items:center}
+.lab__cv{width:100%;height:auto;background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow)}
+.lab__ctrl{display:grid;gap:1rem;margin:1.5rem 0 1rem}
+.lab__ctrl label,.mslider{display:grid;grid-template-columns:1fr auto;gap:.3rem .8rem;font-weight:700;font-family:var(--display);font-size:.9rem}
+.lab__ctrl output,.mslider output{color:var(--violet);font-variant-numeric:tabular-nums}
+.lab__ctrl input,.mslider input{grid-column:1/-1;accent-color:var(--violet);width:100%}
+.lab__btns{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}.lab__score{font-weight:700;color:var(--teal)}
+
+/* Μηχανή μορίων */
+.moria{display:grid;grid-template-columns:1.1fr .9fr;gap:2.5rem;align-items:start}
+.moria__sliders{display:grid;gap:.9rem;margin-top:1.2rem}
+.moria__out{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:2rem;box-shadow:var(--shadow);display:grid;gap:.8rem;justify-items:center;text-align:center;position:sticky;top:96px}
+.moria__big{font-family:var(--display);font-size:3.4rem;line-height:1;color:var(--violet);font-variant-numeric:tabular-nums}
+.moria__out .ring circle{stroke:var(--line)}.moria__out .ring .ring__val{stroke:var(--violet)}.moria__out .ring strong{color:var(--ink);font-size:1.2rem}
+.moria__band{font-size:.95rem;color:var(--ink-2);max-width:26rem}
+
+/* Μασκότ στις σελίδες τάξεων, αρχαίο της ημέρας */
+.cls-hero__mascot{position:absolute;left:-20px;bottom:-24px;width:120px;height:124px;filter:drop-shadow(0 10px 14px rgba(0,0,0,.2))}
+.word h4{color:#fff;margin-bottom:.4rem;font-size:1rem}.word__w{font-family:var(--display);font-size:1.5rem;color:var(--gold);margin-bottom:.3rem}.word__t{font-size:.9rem;line-height:1.6}
+
+@media (max-width:1100px){.ptable{gap:3px}.el small{display:none}}
+@media (max-width:860px){
+  .play,.lab,.moria,.page-hero__row{grid-template-columns:1fr}
+  .moria__out{position:static}
+  .mascot-wrap--lg{width:150px;height:155px}
+  .ptable{overflow-x:auto;grid-template-columns:repeat(18,minmax(34px,1fr))}
+  .quiz__a{grid-template-columns:1fr}
+  .countdown{width:100%}
+}
+
+[hidden]{display:none!important}
+@media (max-width:860px){.ptable{grid-template-columns:repeat(18,40px);gap:3px;padding-bottom:.5rem}.el--gap{display:none}.ptable__say{max-width:none}}
+@media (max-width:560px){.pendulum{display:none}}
