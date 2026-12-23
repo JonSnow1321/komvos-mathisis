@@ -38,6 +38,9 @@
   const isDark = () => root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme: dark)').matches);
   $('#themeBtn').addEventListener('click', () => { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('km-theme', root.dataset.theme); } catch (e) {} });
 
+  /* ---------- Αλλαγή γλώσσας: κρατά την ίδια σελίδα (ίδιο #) ---------- */
+  document.addEventListener('click', e => { const a = e.target.closest('a[data-lang]'); if (a) a.href = a.getAttribute('href').split('#')[0] + location.hash; });
+
   /* ---------- Μενού κινητού ---------- */
   const burger = $('#burger'), mnav = $('#mobileNav');
   burger.addEventListener('click', () => { const open = burger.getAttribute('aria-expanded') === 'true'; burger.setAttribute('aria-expanded', String(!open)); mnav.hidden = open; });
@@ -127,7 +130,7 @@
   new MutationObserver(() => { if (document.body.dataset.view === 'home') drawLetters(); }).observe(root, { attributes: true, attributeFilter: ['data-theme'] });
   addEventListener('hashchange', () => { if (document.body.dataset.view === 'home') { sizeCv(); drawLetters(); } });
 
-  /* ---------- Γράφημα τάξεων: το «μόριο» (SVG, ελατήρια, σύρσιμο) ---------- */
+  /* ---------- Γράφημα τάξεων: οι δρόμοι του Κόμβου (SVG, ελατήρια, σύρσιμο) ---------- */
   const COL = { teal: '#2a9d8f', blue: '#1e7fc2', violet: '#5b3d99', gold: '#e0a63a', orange: '#e76f51' };
   const POS = { protypa: [.78, .2], gymnasio: [.16, .3], lykeio: [.5, .5], 'g-lykeiou': [.18, .76], sxoli: [.8, .8] };
   const svg = $('#graphSvg'), NS = 'http://www.w3.org/2000/svg', VW = 600, VH = 440, R = 34;
@@ -154,8 +157,9 @@
     const panel = $('#graphPanel'); panel.classList.remove('fade-swap'); void panel.offsetWidth; panel.classList.add('fade-swap');
     panel.innerHTML = `<svg class="icon icon--${n.color} icon--xl"><use href="#i-${n.icon}"/></svg><p class="graph__kicker">${esc(n.kicker)}</p><h3>${esc(n.title)}</h3><p>${esc(n.intro)}</p>
       ${n.subjects ? `<ul class="graph__list">${n.subjects.slice(0, 3).map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}
+      ${n.tracks ? `<p class="graph__when">${ic('book')} Θεωρητική, Θετική, Υγείας, Οικονομίας</p>` : ''}
       ${n.when ? `<p class="graph__when">${ic('clock')} ${esc(n.when)}</p>` : ''}
-      <p class="graph__links-label">Δεσμοί με</p><div class="chips">${n.links.map(l => `<button type="button" class="chip" data-go="${l}">${esc(D.classes[l].label)}</button>`).join('')}</div>
+      <p class="graph__links-label">Συνδέεται με</p><div class="chips">${n.links.map(l => `<button type="button" class="chip" data-go="${l}">${esc(D.classes[l].label)}</button>`).join('')}</div>
       ${n.virtual ? `<a class="btn btn--light" href="#epityxies">Δείτε τις επιτυχίες ${ic('arrow')}</a>` : `<a class="btn btn--light" href="#${id}">Η σελίδα της τάξης ${ic('arrow')}</a>`}`;
   }
   $('#graphPanel').addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) selectNode(b.dataset.go); });
@@ -171,7 +175,7 @@
 
   /* ---------- Κουίζ 60 δευτερολέπτων ---------- */
   const QZ = { qs: [], i: 0, score: 0, bySub: {}, t: 60, timer: null };
-  const VAR = { math: 'math', physics: 'physics', chem: 'chem', bio: 'bio', greek: 'greek' };
+  const VAR = { math: 'math', physics: 'physics', chem: 'chem', bio: 'bio', greek: 'greek', hist: 'book', latin: 'greek' };
   $('#quizMascot').innerHTML = mascot('book');
   $('#quizSubjects').innerHTML = Object.entries(D.subjects).map(([k, [name, c]]) => `<span class="chip chip--light chip--${c}">${esc(name)}</span>`).join('');
   $('#quizGo').addEventListener('click', startQuiz);
@@ -202,7 +206,7 @@
   function endQuiz() {
     clearInterval(QZ.timer); $('#quizRun').hidden = true; const end = $('#quizEnd'); end.hidden = false;
     const n = QZ.qs.length, s = QZ.score, pct = s / n;
-    const verdict = pct >= .85 ? ['Άριστα!', 'Με τέτοια ετοιμότητα, τα Πρότυπα και οι Πανελλαδικές είναι θέμα μεθόδου. Έλα να τη χτίσουμε.'] : pct >= .6 ? ['Πολύ καλά.', 'Τα βασικά είναι εκεί. Με ένα διαγνωστικό τεστ βλέπουμε πού χάθηκαν οι υπόλοιπες.'] : pct >= .35 ? ['Καλή αρχή.', 'Ακριβώς γι’ αυτά τα κενά υπάρχουν τα γκρουπ των 4. Κλείσε ένα ραντεβού γνωριμίας.'] : ['Μην αγχώνεσαι.', 'Οι ερωτήσεις ήταν από πέντε μαθήματα. Στην τάξη τα παίρνουμε ένα ένα.'];
+    const verdict = pct >= .85 ? ['Άριστα!', 'Με τέτοια ετοιμότητα, τα Πρότυπα και οι Πανελλαδικές είναι θέμα μεθόδου. Έλα να τη χτίσουμε.'] : pct >= .6 ? ['Πολύ καλά.', 'Τα βασικά είναι εκεί. Με ένα διαγνωστικό τεστ βλέπουμε πού χάθηκαν οι υπόλοιπες.'] : pct >= .35 ? ['Καλή αρχή.', 'Ακριβώς γι’ αυτά τα κενά υπάρχουν τα γκρουπ των 4 και το μάθημα των 60 λεπτών. Κλείσε ένα ραντεβού γνωριμίας.'] : ['Μην αγχώνεσαι.', 'Οι ερωτήσεις ήταν από επτά μαθήματα. Στην τάξη τα παίρνουμε ένα ένα.'];
     const best = Object.entries(QZ.bySub).filter(x => x[1][0]).sort((a, b) => b[1][0] / b[1][1] - a[1][0] / a[1][1])[0];
     $('#quizMascot').innerHTML = mascot(pct >= .6 ? 'greek' : 'book', pct >= .6 ? 'is-happy' : '');
     end.innerHTML = `<p class="eyebrow">Αποτέλεσμα</p><strong class="quiz__score">${s}<small>/${n}</small></strong><h3>${verdict[0]}</h3><p>${verdict[1]}</p>
@@ -243,11 +247,15 @@
     for (const f of [name, phone]) { const bad = !f.value.trim(); f.classList.toggle('is-bad', bad); if (bad) ok = false; }
     if (!ok) { (name.value.trim() ? phone : name).focus(); return; }
     const kind = $('input[name=kind]:checked').value === 'trial' ? 'ένα ραντεβού γνωριμίας' : 'να με καλέσετε για το φροντιστήριο';
-    const text = `Καλησπέρα, θα ήθελα ${kind}.\nΤάξη: ${$('input[name=cls]:checked').value}\nΠότε βολεύει: ${$('#fWhen').value}\nΓονέας: ${name.value.trim()}\nΤηλέφωνο: ${phone.value.trim()}${$('#fMsg').value.trim() ? '\nΤι χρειάζεται: ' + $('#fMsg').value.trim() : ''}`;
+    const trk = $('#fTrackField').hidden ? null : $('input[name=track]:checked');
+    const text = `Καλησπέρα, θα ήθελα ${kind}.\nΤάξη: ${$('input[name=cls]:checked').value}${trk ? '\nΚατεύθυνση: ' + trk.value : ''}\nΠότε βολεύει: ${$('#fWhen').value}\nΓονέας: ${name.value.trim()}\nΤηλέφωνο: ${phone.value.trim()}${$('#fMsg').value.trim() ? '\nΤι χρειάζεται: ' + $('#fMsg').value.trim() : ''}`;
     const done = $('#formDone'); done.hidden = false;
-    done.innerHTML = `<strong>Το αίτημά σας είναι έτοιμο.</strong><pre>${esc(text)}</pre><div class="form__done-actions"><a class="btn btn--primary" href="mailto:${B.email}?subject=${encodeURIComponent('Αίτημα από το site')}&body=${encodeURIComponent(text)}">Αποστολή με email</a><a class="btn btn--ghost" href="https://wa.me/${B.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn btn--ghost" type="button" data-copy>Αντιγραφή</button></div>`;
+    done.innerHTML = `<strong>Το αίτημά σας είναι έτοιμο.</strong><pre>${esc(text)}</pre><div class="form__done-actions"><a class="btn btn--primary" href="${B.viber}" data-viber>${ic('viber')}Αποστολή στο Viber</a><a class="btn btn--ghost" href="https://wa.me/${B.wa}?text=${encodeURIComponent(text)}" target="_blank" rel="noopener">WhatsApp</a><button class="btn btn--ghost" type="button" data-copy>Αντιγραφή</button></div><p class="form__note" id="viberNote">Το Viber ανοίγει στη συνομιλία με το φροντιστήριο και το μήνυμα έχει ήδη αντιγραφεί: κάντε επικόλληση και αποστολή.</p>`;
     done.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   });
+  const syncTrack = () => { $('#fTrackField').hidden = !/Λυκ/.test($('input[name=cls]:checked').value); };
+  $('#fCls').addEventListener('change', syncTrack); syncTrack();
+  document.addEventListener('click', e => { const v = e.target.closest('[data-viber]'); if (!v) return; const t = v.closest('.form__done').querySelector('pre').textContent; try { navigator.clipboard.writeText(t); } catch (err) {} });
   document.addEventListener('click', async e => {
     const b = e.target.closest('[data-copy]'); if (!b) return; const t = b.closest('.form__done').querySelector('pre').textContent;
     try { await navigator.clipboard.writeText(t); b.textContent = 'Αντιγράφηκε ✓'; } catch (err) { b.textContent = 'Επιλέξτε το κείμενο'; } setTimeout(() => b.textContent = 'Αντιγραφή', 2500);
@@ -282,15 +290,17 @@
   }
 
   /* ---------- Σελίδα ομάδας (θέμα: Βιολογία) ---------- */
-  function teacherCard(t, compact) {
-    return `<article class="teacher reveal ${compact ? 'teacher--compact' : ''}">
-      <div class="teacher__head"><span class="avatar avatar--${t.color}">${t.initials}<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="12" cy="14" r="4"/><circle cx="68" cy="10" r="3"/><circle cx="70" cy="66" r="4"/><path d="M14 16 68 12M68 12l2 54"/></svg></span><div><h3>${esc(t.name)}</h3><p class="teacher__role">${esc(t.role)}</p></div></div>
-      <p class="teacher__quote">«${esc(t.quote)}»</p>
-      <dl class="teacher__facts"><div><dt>Διδάσκει</dt><dd>${esc(t.subjects)} ${sampleTag(t.sample)}</dd></div><div><dt>Εμπειρία</dt><dd>${esc(t.years)} ${sampleTag(t.sample)}</dd></div></dl>
-      ${compact ? '' : `<p class="teacher__bio">${esc(t.bio)}</p>`}</article>`;
+  const T = D.team;
+  function teamCard(c) {
+    const fs = (c.team || []).map(id => T.fields.find(f => f.id === id)).filter(Boolean);
+    return `<article class="teacher teacher--compact reveal"><div class="teacher__head"><span class="avatar avatar--blue">${T.count}<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="12" cy="14" r="4"/><circle cx="68" cy="10" r="3"/><circle cx="70" cy="66" r="4"/><path d="M14 16 68 12M68 12l2 54"/></svg></span><div><h3>Πάνω από 10 έμπειροι καθηγητές</h3><p class="teacher__role">Ο καθένας με ${T.years}+ χρόνια στην τάξη</p></div></div>
+      <p class="teacher__quote">Κάθε μάθημα το διδάσκει καθηγητής της ειδικότητας.</p>
+      <dl class="teacher__facts">${fs.map(f => `<div><dt>${esc(f.name)}</dt><dd>${esc(f.subjects.join(', '))}</dd></div>`).join('')}<div><dt>Διδακτική ώρα</dt><dd>${T.lesson} ολόκληρα λεπτά</dd></div></dl></article>`;
   }
   lazy.omada = () => {
-    $('#teachersGrid').innerHTML = Object.values(D.teachers).map(t => teacherCard(t)).join('');
+    $('#teamFacts').innerHTML = [[T.count, 'έμπειροι καθηγητές στην ομάδα', 'Κάθε μάθημα το διδάσκει καθηγητής της ειδικότητάς του.'], [T.years + '+', 'χρόνια εμπειρίας ο καθένας', 'Έχουν δει την ύλη, τα θέματα και τα λάθη πολλών γενιών μαθητών.'], [T.lesson + '΄', 'κάθε διδακτική ώρα', 'Ολόκληρη ώρα μάθημα: θεωρία, ασκήσεις και απορίες χωρίς βιασύνη.']]
+      .map(([n, l, t]) => `<article class="teamfact reveal"><strong>${n}</strong><h3>${l}</h3><p>${t}</p></article>`).join('');
+    $('#teamGrid').innerHTML = T.fields.map(f => `<article class="teamfield teamfield--${f.color} reveal"><svg class="icon icon--${f.color}"><use href="#i-${f.icon}"/></svg><h3>${esc(f.name)}</h3><p>${esc(f.text)}</p><div class="chips">${f.subjects.map(s => `<span class="chip chip--light chip--${f.color}">${esc(s)}</span>`).join('')}</div></article>`).join('');
     const dna = $('#dna'); let s = ''; const cols = ['#1e7fc2', '#5b3d99', '#e0a63a', '#2a9d8f'];
     for (let i = 0; i < 30; i++) { const x = 10 + i * 20, y1 = 60 + Math.sin(i * .55) * 40, y2 = 60 - Math.sin(i * .55) * 40; s += `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2}" stroke="${cols[i % 4]}" stroke-width="3" opacity=".35"/><circle cx="${x}" cy="${y1}" r="5" fill="${cols[i % 4]}"/><circle cx="${x}" cy="${y2}" r="5" fill="${cols[(i + 2) % 4]}"/>`; }
     dna.innerHTML = s; watchReveals(VIEWS.omada);
@@ -303,6 +313,9 @@
   /* ---------- Παιχνίδια ---------- */
   lazy.paixnidia = () => {
     $('#gamesMascot').innerHTML = mascot('physics');
+    /* Η ρίζα της λέξης (Θεωρητική) */
+    const rz = $('#rizes'); rz.innerHTML = D.words.map(([w], i) => `<button type="button" class="chip" data-w="${i}">${esc(w)}</button>`).join('');
+    rz.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const [w, t] = D.words[+b.dataset.w]; $$('.chip', rz).forEach(x => x.classList.toggle('is-picked', x === b)); const say = $('#rizaSay'); say.classList.remove('fade-swap'); void say.offsetWidth; say.classList.add('fade-swap'); say.innerHTML = `<strong>${esc(w)}</strong><span>${esc(t)}</span>`; $('#gamesMascot').innerHTML = mascot('greek', 'is-happy'); });
     /* Περιοδικός πίνακας */
     const pt = $('#ptable'); const CATS = { 1: 'alk', 2: 'alke', 18: 'noble', 17: 'hal' };
     pt.innerHTML = D.elements.map(([sym, name, row, col, fact], i) => { const cat = sym === 'H' ? 'non' : CATS[col] || (col >= 3 && col <= 12 ? 'trans' : ['B', 'Si', 'Ge', 'As'].includes(sym) ? 'metal2' : ['Al', 'Ga'].includes(sym) ? 'post' : 'non'); return `<button type="button" class="el el--${cat}" style="grid-row:${row};grid-column:${col}" data-i="${i}" title="${esc(name)}"><small>${i + 1}</small><b>${sym}</b></button>`; }).join('') +
@@ -342,44 +355,28 @@
 
   /* ---------- Σελίδα τάξης ---------- */
   function renderClass(id) {
-    const c = D.classes[id], t = D.teachers[c.teacher], v = { teal: 'bio', blue: 'physics', violet: 'math', gold: 'greek' }[c.color] || 'book';
+    const c = D.classes[id], v = { teal: 'bio', blue: 'physics', violet: 'math', gold: 'greek' }[c.color] || 'book';
     $('#classView').innerHTML = `
       <section class="cls-hero cls-hero--${c.color}"><div class="wrap cls-hero__grid">
         <div><a class="back" href="#taxeis">← Όλες οι τάξεις</a><p class="eyebrow">${esc(c.kicker)}</p><h1>${esc(c.title)}</h1><p class="lead">${esc(c.intro)}</p>
-          <div class="hero__cta"><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Ραντεβού γνωριμίας ${ic('arrow')}</a><a class="btn btn--ghost btn--lg" href="#paixe">Το κουίζ</a></div>
-          <div class="cls-facts"><div><svg class="icon icon--${c.color}"><use href="#i-clock"/></svg><strong>${esc(c.hours.value)} ${sampleTag(c.hours.sample)}</strong><span>σε γκρουπ 1–4</span></div><div><svg class="icon icon--${c.color}"><use href="#i-calendar"/></svg><strong>Πότε</strong><span>${esc(c.when)}</span></div></div></div>
+          <div class="hero__cta"><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${id}">Ραντεβού γνωριμίας ${ic('arrow')}</a><a class="btn btn--ghost btn--lg" href="#paixe">Το κουίζ</a></div>
+          <div class="cls-facts"><div><svg class="icon icon--${c.color}"><use href="#i-clock"/></svg><strong>${esc(c.hours.value)} ${sampleTag(c.hours.sample)}</strong><span>σε γκρουπ 1–4</span></div><div><svg class="icon icon--${c.color}"><use href="#i-check"/></svg><strong>Μάθημα ${D.team.lesson}΄</strong><span>ολόκληρη η διδακτική ώρα</span></div><div><svg class="icon icon--${c.color}"><use href="#i-calendar"/></svg><strong>Πότε</strong><span>${esc(c.when)}</span></div></div></div>
         <figure class="cls-hero__photo"><img src="${c.photo}" alt=""><div class="cls-hero__mascot">${mascot(v)}</div></figure></div></section>
       <section class="section"><div class="wrap cls-grid">
         <div><h2>Τι κάνουμε</h2><ul class="ticks">${c.subjects.map(s => `<li>${ic('check')}${esc(s)}</li>`).join('')}</ul>
+          ${c.tracks ? `<h2>Κατευθύνσεις</h2><div class="tracks">${c.tracks.map(([n, s], i) => `<div class="track${i ? '' : ' track--first'}"><strong>${esc(n)}</strong><span>${esc(s)}</span></div>`).join('')}</div>` : ''}
           <h2>Η ύλη, βήμα βήμα</h2><ol class="syllabus">${c.syllabus.map(([k, v]) => `<li><strong>${esc(k)}</strong><p>${esc(v)}</p></li>`).join('')}</ol>
           <h2>Διαγωνίσματα</h2><p class="lead">${esc(c.tests)}</p></div>
-        <aside class="cls-side"><h2>Ποια κάνει το μάθημα</h2>${teacherCard(t, true)}<a class="link" href="#omada">Όλη η ομάδα ${ic('arrow')}</a></aside></div></section>
+        <aside class="cls-side"><h2>Η ομάδα της τάξης</h2>${teamCard(c)}<a class="link" href="#omada">Όλη η ομάδα ${ic('arrow')}</a></aside></div></section>
       <section class="section section--tint curve-top curve-bottom"><div class="wrap faq"><div><p class="eyebrow">Ρωτούν οι γονείς</p><h2>Για ${esc(c.label)}</h2></div><div class="acc">${c.faq.map(([q, a], i) => `<details ${i ? '' : 'open'}><summary>${esc(q)}<span class="plus"></span></summary><div class="acc__body"><p>${esc(a)}</p></div></details>`).join('')}</div></div></section>
-      <section class="section"><div class="wrap cls-next"><h2>Επόμενοι δεσμοί</h2><div class="chips">${c.links.map(l => D.classes[l].virtual ? `<a class="chip" href="#epityxies">${esc(D.classes[l].label)}</a>` : `<a class="chip" href="#${l}">${esc(D.classes[l].label)}</a>`).join('')}</div><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${esc(c.label)}">Κλείστε ραντεβού γνωριμίας για ${esc(c.label)} ${ic('arrow')}</a></div></section>`;
+      <section class="section"><div class="wrap cls-next"><h2>Επόμενοι σταθμοί</h2><div class="chips">${c.links.map(l => D.classes[l].virtual ? `<a class="chip" href="#epityxies">${esc(D.classes[l].label)}</a>` : `<a class="chip" href="#${l}">${esc(D.classes[l].label)}</a>`).join('')}</div><a class="btn btn--primary btn--lg" href="#epikoinonia" data-cls="${id}">Κλείστε ραντεβού γνωριμίας για ${esc(c.label)} ${ic('arrow')}</a></div></section>`;
     watchReveals($('#classView'));
   }
-  document.addEventListener('click', e => { const a = e.target.closest('[data-cls]'); if (!a) return; const r = $$('#fCls input').find(i => i.value.startsWith(a.dataset.cls.slice(0, 4))); if (r) r.checked = true; });
+  document.addEventListener('click', e => { const a = e.target.closest('[data-cls]'); if (!a) return; const r = $('#' + ({ gymnasio: 'c1', lykeio: 'c2', 'g-lykeiou': 'c3', protypa: 'c4' }[a.dataset.cls] || 'c1')); if (r) { r.checked = true; syncTrack(); } });
 
-  /* ---------- Περιοχή γονέων (επίδειξη) ---------- */
-  $('#demoFill').addEventListener('click', () => { $('#pCode').value = D.parentDemo.code; $('#parentForm').requestSubmit(); });
-  $('#parentForm').addEventListener('submit', e => {
-    e.preventDefault(); const code = $('#pCode').value.trim().toUpperCase().replace('KM', 'ΚΜ');
-    if (code !== D.parentDemo.code) { $('#pErr').textContent = 'Ο κωδικός δεν βρέθηκε. Στην επίδειξη δουλεύει μόνο ο κωδικός ΚΜ-2026.'; return; }
-    const P = D.parentDemo, last = P.grades[P.grades.length - 1].score, first = P.grades[0].score;
-    $('#parentLogin').hidden = true; const card = $('#parentCard'); card.hidden = false;
-    card.innerHTML = `<div class="pc-head"><div><p class="eyebrow">Καρτέλα προόδου · <span class="tag-sample">επίδειξη</span></p><h1>${esc(P.student)} · ${esc(P.cls)}</h1><p class="sub">${esc(P.group)}</p></div><button type="button" class="btn btn--ghost" id="pOut">Έξοδος</button></div>
-      <div class="pc-grid">
-        <section class="pc"><h2>Διαγωνίσματα</h2><div class="chart"><svg viewBox="0 0 320 160" role="img" aria-label="Βαθμοί διαγωνισμάτων">
-          ${[5, 10, 15, 20].map(v => `<line x1="30" x2="316" y1="${150 - v * 7}" y2="${150 - v * 7}" class="grid"/><text x="24" y="${153 - v * 7}" class="ax">${v}</text>`).join('')}
-          <polyline class="line" points="${P.grades.map((g, i) => `${50 + i * 52},${150 - g.score * 7}`).join(' ')}"/>
-          ${P.grades.map((g, i) => `<circle cx="${50 + i * 52}" cy="${150 - g.score * 7}" r="5" class="pt"/><text x="${50 + i * 52}" y="${140 - g.score * 7}" class="val">${g.score}</text><text x="${50 + i * 52}" y="158" class="ax ax--x">${g.date}</text>`).join('')}</svg></div>
-          <p class="pc-sum">Από <b>${first}</b> σε <b>${last}</b> στα 20, σε ${P.grades.length} διαγωνίσματα. Μέσος όρος ${(P.grades.reduce((a, g) => a + g.score, 0) / P.grades.length).toFixed(1)}.</p></section>
-        <section class="pc"><h2>Παρουσίες</h2><div class="ring ring--sm" style="--p:${Math.round(P.attendance.present / P.attendance.total * 100)}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring__val" cx="60" cy="60" r="52" pathLength="100"/></svg><strong>${P.attendance.present}<small>/${P.attendance.total}</small></strong></div><p class="pc-sum">Μία απουσία, δικαιολογημένη (ασθένεια). Το μάθημα παρακολουθήθηκε online.</p></section>
-        <section class="pc pc--wide"><h2>Σχόλια καθηγητριών</h2><ul class="notes">${P.notes.map(([d, w, t]) => `<li><time>${d}</time><strong>${esc(w)}</strong><p>${esc(t)}</p></li>`).join('')}</ul></section>
-        <section class="pc pc--wide"><h2>Ανακοινώσεις του γκρουπ</h2><ul class="ann">${P.announcements.map(a => `<li>${ic('calendar')}${esc(a)}</li>`).join('')}</ul></section>
-      </div><p class="demo-note">Αυτή είναι επίδειξη με πλασματικά στοιχεία. Στην πλήρη έκδοση κάθε γονέας βλέπει μόνο το δικό του παιδί, με κωδικό που δίνει το φροντιστήριο.</p>`;
-    $('#pOut').addEventListener('click', () => { card.hidden = true; $('#parentLogin').hidden = false; $('#pCode').value = ''; $('#pErr').textContent = ''; });
-  });
+  /* ---------- Περιοχή γονέων και μαθητών: js/portal.js ---------- */
+  const openPortal = () => window.KMPortal && window.KMPortal.open($('#portal'));
+  lazy.goneis = openPortal;
 
   /* ---------- Modal ---------- */
   const modal = $('#modal'), mc = $('#modalContent'); let lastFocus;
