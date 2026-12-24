@@ -13,7 +13,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let snowing = !reduce; try { if (localStorage.getItem('km-snow') === 'off') snowing = false; } catch (e) {}
 
-  /* Ο Άγιος Βασίλης: κρυφοκοιτάζει από κάτω αριστερά */
+  /* Ο Άγιος Βασίλης: στην κεφαλίδα, αριστερά από το λογότυπο */
   const santa = document.createElement('button');
   santa.type = 'button'; santa.className = 'santa';
   santa.innerHTML = `<span class="santa__hi">${T.hi}</span><svg viewBox="0 0 64 64" aria-hidden="true">
@@ -26,7 +26,7 @@
     <path d="M11 43c3 2 5 2 8 1 3 3 7 4 11 2 4 2 8 1 11-2 3 1 5 1 8-1 0 14-8 21-19 21S11 57 11 43z" fill="#fff"/>
     <path d="M25 50q5 4 10 0" fill="none" stroke="#c9d3e0" stroke-width="1.6" stroke-linecap="round"/></svg>`;
   const label = () => { santa.setAttribute('aria-label', snowing ? T.on : T.off); santa.title = snowing ? T.on : T.off; santa.setAttribute('aria-pressed', String(snowing)); };
-  label(); document.body.append(santa);
+  label(); const brand = document.querySelector('.top__in .brand'); brand ? brand.before(santa) : document.body.append(santa);
 
   /* Το χιόνι: λίγες νιφάδες, πίσω από το περιεχόμενο όσον αφορά τα κλικ */
   const cv = document.createElement('canvas'); cv.className = 'snow'; cv.setAttribute('aria-hidden', 'true'); document.body.append(cv);

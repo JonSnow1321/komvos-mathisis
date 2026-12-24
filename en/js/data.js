@@ -31,7 +31,7 @@ window.KM = {
         ['Year 3 Gymnasio', 'Identities, second-degree equations, electricity. Preparation for Lykeio and, where requested, for the Model Lykeia.']
       ],
       faq: [
-        ['From which year is it worth starting?', 'The earlier a gap is spotted, the less it costs. Children usually come from Year 2 of Gymnasio, but Year 1 is the calmest year for building habits.'],
+        ['From which year is it worth starting?', 'The earlier a gap is spotted, the less it costs. Students usually come from Year 2 of Gymnasio, but Year 1 is the calmest year for building habits.'],
         ['How many students in the group?', 'From 1 to 4. With four students the lesson stays a conversation, and the hour lasts 60 full minutes.']
       ],
       when: 'Afternoon groups, Monday to Friday, 15:00 to 19:00.',
@@ -94,7 +94,7 @@ window.KM = {
       ],
       faq: [
         ['When do the exams take place?', 'Every year in late spring, with online registration earlier. As soon as the dates are announced we post them under News.'],
-        ['Is early preparation needed?', 'A few months of steady work are enough for a child with good foundations. What matters is getting familiar with the type of questions.']
+        ['Is early preparation needed?', 'A few months of steady work are enough for a student with good foundations. What matters is getting familiar with the type of questions.']
       ],
       when: 'Saturday morning and one afternoon a week, from January.',
       links: ['gymnasio', 'lykeio']
@@ -182,7 +182,7 @@ window.KM = {
       body: '<p>Year 3 of Lykeio is not won with endless hours but with a steady rhythm. The plan we suggest:</p><ul><li><strong>Monday–Friday:</strong> 2–3 hours of study after the tutoring centre, always that day’s subject first.</li><li><strong>Saturday:</strong> revision of the week and one timed test.</li><li><strong>Sunday:</strong> rest. The brain needs one day without exam questions.</li></ul><p>Every month we close a syllabus cycle and “lock” it with a revision test, so that in May nothing is being read for the first time.</p>' },
     a2: { kind: 'article', date: 'Article', title: 'Gymnasio: how gaps are closed before they grow', teaser: 'Small revisions every week and questions without embarrassment.', color: 'teal',
       body: '<p>Gaps in Gymnasio are small and silent. A fraction not understood in Year 1 becomes a problem with equations in Year 2 and a nightmare in Year 3 Physics.</p><ul><li>Every week, 15 minutes of revision on the basics of the previous year.</li><li>Questions without embarrassment: in a group of four nobody “hides”.</li><li>Short tests that show what needs work, before the school grade shows it.</li></ul>' },
-    a3: { kind: 'article', date: 'Article', title: 'What a test tells us', teaser: 'How we read it together with the child, without stress over the grade.', color: 'gold',
+    a3: { kind: 'article', date: 'Article', title: 'What a test tells us', teaser: 'How we read it together with the student, without stress over the grade.', color: 'gold',
       body: '<p>The grade is the least useful piece of information in a test. What counts is <em>where</em> the marks were lost.</p><ul><li>Careless mistakes: they need rhythm and checking, not more material.</li><li>Mistakes of understanding: they need a return to the theory, with a different example.</li><li>Blank answers: they need time management and strategy.</li></ul><p>That is why we correct every test together with the student and tell the parents what we are working on, not only “what mark they got”.</p>' }
   },
 

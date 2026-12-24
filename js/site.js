@@ -275,7 +275,7 @@
     $('#successGrid').innerHTML = S.years.map(y => `<article class="suc reveal"><p class="suc__year">Πανελλαδικές ${y.year}</p>
         <div class="ring" style="--p:${y.pct}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52"/><circle class="ring__val" cx="60" cy="60" r="52" pathLength="100"/></svg><strong><span class="count" data-to="${y.pct}">0</span>%</strong></div>
         <p class="suc__txt">των ${y.students} μαθητών μας σε σχολή της πρώτης τριάδας</p><p class="suc__schools">${y.schools.map(s => `<span>${esc(s)}</span>`).join('')}</p></article>`).join('') +
-      `<article class="suc suc--protypa reveal"><p class="suc__year">Πρότυπα ${S.protypa.year}</p><strong class="suc__big">${S.protypa.admitted}<small>/${S.protypa.sat}</small></strong><p class="suc__txt">παιδιά πέρασαν σε Πρότυπο Γυμνάσιο ή Λύκειο</p></article>
+      `<article class="suc suc--protypa reveal"><p class="suc__year">Πρότυπα ${S.protypa.year}</p><strong class="suc__big">${S.protypa.admitted}<small>/${S.protypa.sat}</small></strong><p class="suc__txt">μαθητές πέρασαν σε Πρότυπο Γυμνάσιο ή Λύκειο</p></article>
        <article class="suc suc--quote reveal"><p>«Στον Κόμβο Μάθησης μπαίνουν μαθητές και βγαίνουν φοιτητές!»</p><footer>Stella Z. · Google</footer></article>`;
     $$('#successGrid .count').forEach(el => cio.observe(el));
     $('#storiesGrid').innerHTML = D.alumni.map(a => `<article class="story reveal"><figure><img src="${a.photo}" alt="" loading="lazy"></figure>
