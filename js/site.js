@@ -313,9 +313,11 @@
   /* ---------- Παιχνίδια ---------- */
   lazy.paixnidia = () => {
     $('#gamesMascot').innerHTML = mascot('physics');
+    /*el-only*/
     /* Η ρίζα της λέξης (Θεωρητική) */
     const rz = $('#rizes'); rz.innerHTML = D.words.map(([w], i) => `<button type="button" class="chip" data-w="${i}">${esc(w)}</button>`).join('');
     rz.addEventListener('click', e => { const b = e.target.closest('[data-w]'); if (!b) return; const [w, t] = D.words[+b.dataset.w]; $$('.chip', rz).forEach(x => x.classList.toggle('is-picked', x === b)); const say = $('#rizaSay'); say.classList.remove('fade-swap'); void say.offsetWidth; say.classList.add('fade-swap'); say.innerHTML = `<strong>${esc(w)}</strong><span>${esc(t)}</span>`; $('#gamesMascot').innerHTML = mascot('greek', 'is-happy'); });
+    /*/el-only*/
     /* Περιοδικός πίνακας */
     const pt = $('#ptable'); const CATS = { 1: 'alk', 2: 'alke', 18: 'noble', 17: 'hal' };
     pt.innerHTML = D.elements.map(([sym, name, row, col, fact], i) => { const cat = sym === 'H' ? 'non' : CATS[col] || (col >= 3 && col <= 12 ? 'trans' : ['B', 'Si', 'Ge', 'As'].includes(sym) ? 'metal2' : ['Al', 'Ga'].includes(sym) ? 'post' : 'non'); return `<button type="button" class="el el--${cat}" style="grid-row:${row};grid-column:${col}" data-i="${i}" title="${esc(name)}"><small>${i + 1}</small><b>${sym}</b></button>`; }).join('') +
@@ -350,6 +352,7 @@
     function calcMoria() { const vals = $$('#moriaSliders input').map(i => +i.value); vals.forEach((v, i) => $('#mo' + i).textContent = v.toLocaleString('el-GR')); const m = Math.round(vals.reduce((a, v) => a + v, 0) * 250); $('#moriaBig').textContent = m.toLocaleString('el-GR'); $('#moriaRing').style.setProperty('--p', m / 200); $('#moriaPct').textContent = Math.round(m / 200) + '%'; const band = M.bands.find(b => m >= b[0]); $('#moriaBand').textContent = band[1]; }
     $('#moriaField').addEventListener('change', e => { field = e.target.value; renderMoria(); });
     $('#moriaSliders').addEventListener('input', calcMoria); renderMoria();
+    if (window.KMGames) window.KMGames.init({ mascot: v => { $('#gamesMascot').innerHTML = mascot(v, 'is-happy'); }, reveal: watchReveals });
     watchReveals(VIEWS.paixnidia);
   };
 

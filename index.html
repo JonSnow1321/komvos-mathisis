@@ -328,13 +328,8 @@
     <div><a class="back" href="#home">← Αρχική</a>
     <p class="eyebrow">Για μαθητές, γονείς και περίεργους</p>
     <h1>Παίξε με τα μαθήματα</h1>
-    <p class="sub">Τέσσερα μικρά εργαλεία που κάνουν ό,τι κάνουμε και στην τάξη: βάζουν το χέρι πάνω στην ύλη. Και το <a href="#paixe">κουίζ των 60΄΄</a> στην αρχική.</p></div>
+    <p class="sub">Ο περιοδικός πίνακας, και από κάτω ένα κουτί για κάθε μάθημα, με δύο παιχνίδια το καθένα. Κάνουν ό,τι κάνουμε και στην τάξη: βάζουν το χέρι πάνω στην ύλη. Και το <a href="#paixe">κουίζ των 60΄΄</a> στην αρχική.</p></div>
     <div class="mascot-wrap mascot-wrap--lg" id="gamesMascot"></div>
-  </div></section>
-
-  <section class="section section--tint curve-bottom" id="rizes-sec"><div class="wrap">
-    <div class="section__head section__head--row"><div><p class="eyebrow reveal">Θεωρητική κατεύθυνση · Αρχαία</p><h2 class="reveal">Η ρίζα της λέξης</h2><p class="sub reveal">Πάτησε μια λέξη που λες κάθε μέρα και δες από πού κρατάει. Τα Αρχαία δεν είναι ξένη γλώσσα, είναι η δική σου, λίγο παλιότερη.</p></div><div class="ptable__say reveal" id="rizaSay"><strong>σχολή</strong><span>Διάλεξε μια λέξη για να σου πει την ιστορία της.</span></div></div>
-    <div class="chips rizes reveal" id="rizes"></div>
   </div></section>
 
   <section class="section" id="ptable-sec"><div class="wrap">
@@ -342,15 +337,62 @@
     <div class="ptable reveal" id="ptable"></div>
   </div></section>
 
-  <section class="section section--tint curve-top curve-bottom" id="lab-sec"><div class="wrap lab">
+  <section class="section section--tint curve-top curve-bottom" id="gboxes-sec"><div class="wrap">
+    <div class="section__head"><p class="eyebrow reveal">Παιχνίδια ανά μάθημα</p><h2 class="reveal">Διάλεξε μάθημα</h2><p class="sub reveal">Πάτησε ένα κουτί και ανοίγουν από κάτω τα δύο παιχνίδια του.</p></div>
+    <div class="gboxes reveal" id="gboxes">
+      <button type="button" class="gbox gbox--violet" data-g="math" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">√x</span><strong>Μαθηματικά</strong><small>Πιάσε τη συνάρτηση · Φτιάξε τον αριθμό</small></button>
+      <button type="button" class="gbox gbox--blue" data-g="physics" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">F=ma</span><strong>Φυσική</strong><small>Εργαστήρι βολής · Κλείσε το κύκλωμα</small></button>
+      <button type="button" class="gbox gbox--teal" data-g="chem" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">H₂O</span><strong>Χημεία</strong><small>Ισοστάθμισε την αντίδραση · Οξύ ή βάση;</small></button>
+      <button type="button" class="gbox gbox--orange" data-g="bio" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">DNA</span><strong>Βιολογία</strong><small>Από το DNA στην πρωτεΐνη · Ταξίδι στο κύτταρο</small></button>
+      <!--el-only-->
+      <button type="button" class="gbox gbox--gold" data-g="greek" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">αβγ</span><strong>Αρχαία και Ελληνικά</strong><small>Η ρίζα της λέξης · Συντακτικός ανιχνευτής</small></button>
+      <!--/el-only-->
+      <button type="button" class="gbox gbox--orange" data-g="hist" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">1821</span><strong>Ιστορία</strong><small>Βάλ’ τα στη σειρά · Ποιος είμαι;</small></button>
+      <button type="button" class="gbox gbox--violet" data-g="latin" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">SPQR</span><strong>Λατινικά</strong><small>Κλίνε το · Λατινικά που μιλάς ήδη</small></button>
+    </div>
+  </div></section>
+
+  <div class="gset" data-g="math" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="graph"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="target"></div></div></section>
+  </div>
+  <div class="gset" data-g="physics" hidden>
+    <section class="section" id="lab-sec"><div class="wrap lab">
     <div class="lab__copy"><p class="eyebrow reveal">Φυσική</p><h2 class="reveal">Εργαστήρι βολής</h2><p class="sub reveal">Διάλεξε γωνία και ταχύτητα και πέτυχε τον στόχο. Χωρίς αντίσταση αέρα, όπως στο σχολικό βιβλίο, με g = 9,81 m/s².</p>
       <div class="lab__ctrl"><label>Γωνία <output id="labAngOut">45°</output><input type="range" id="labAng" min="10" max="80" value="45"></label><label>Ταχύτητα <output id="labVOut">25 m/s</output><input type="range" id="labV" min="10" max="40" value="25"></label></div>
       <div class="lab__btns"><button type="button" class="btn btn--primary" id="labFire">Εκτόξευση</button><span class="lab__score" id="labScore">Εύστοχες: 0</span></div>
       <p class="note" id="labHint">Βεληνεκές R = v²·sin(2θ)/g. Ποια γωνία δίνει το μέγιστο;</p></div>
     <canvas class="lab__cv reveal" id="labCv" width="640" height="340" aria-label="Προσομοίωση βολής"></canvas>
   </div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="circuit"></div></div></section>
+  </div>
+  <div class="gset" data-g="chem" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="balance"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="ph"></div></div></section>
+  </div>
+  <div class="gset" data-g="bio" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="dna"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="cell"></div></div></section>
+  </div>
+  <!--el-only-->
+  <div class="gset" data-g="greek" hidden>
+    <section class="section" id="rizes-sec"><div class="wrap">
+    <div class="section__head section__head--row"><div><p class="eyebrow reveal">Θεωρητική κατεύθυνση · Αρχαία</p><h2 class="reveal">Η ρίζα της λέξης</h2><p class="sub reveal">Πάτησε μια λέξη που λες κάθε μέρα και δες από πού κρατάει. Τα Αρχαία δεν είναι ξένη γλώσσα, είναι η δική σου, λίγο παλιότερη.</p></div><div class="ptable__say reveal" id="rizaSay"><strong>σχολή</strong><span>Διάλεξε μια λέξη για να σου πει την ιστορία της.</span></div></div>
+    <div class="chips rizes reveal" id="rizes"></div>
+  </div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="syntax"></div></div></section>
+  </div>
+  <!--/el-only-->
+  <div class="gset" data-g="hist" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="order"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="who"></div></div></section>
+  </div>
+  <div class="gset" data-g="latin" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="decline"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="phrases"></div></div></section>
+  </div>
 
-  <section class="section" id="moria-sec"><div class="wrap moria">
+  <section class="section section--tint curve-top" id="moria-sec"><div class="wrap moria">
     <div class="moria__copy"><p class="eyebrow reveal">Μαθηματικά των Πανελλαδικών</p><h2 class="reveal">Μηχανή μορίων</h2><p class="sub reveal">Βάλε τους βαθμούς που περιμένεις και δες τα μόρια και μια ενδεικτική ζώνη σχολών. Οι βάσεις αλλάζουν κάθε χρόνο, γι’ αυτό το μηχανογραφικό το κάνουμε μαζί.</p>
       <div class="field"><span class="label">Πεδίο</span><div class="seg" id="moriaField">
         <input type="radio" name="field" id="mf1" value="thetiki" checked><label for="mf1">Θετικές</label>
@@ -391,6 +433,7 @@
 <script src="js/data.js"></script>
 <script src="js/config.js"></script>
 <script src="js/portal.js"></script>
+<script src="js/games.js"></script>
 <script src="js/site.js"></script>
 <script src="js/winter.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>

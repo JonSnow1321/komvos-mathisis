@@ -2,7 +2,8 @@
 """Κόμβος Μάθησης: παράγει την αγγλική έκδοση (φάκελος en/) από την ελληνική.
 
 Κάθε ελληνικό κομμάτι κειμένου των index.html, js/data.js, js/site.js, js/portal.js
-αντιστοιχεί σε μία αγγλική απόδοση στο tools/en.json. Αν αλλάξει ή προστεθεί ελληνικό
+αντιστοιχεί σε μία αγγλική απόδοση στο tools/en.json. Ό,τι βρίσκεται ανάμεσα σε
+σημάδια el-only (στο HTML και στα JS) υπάρχει μόνο στην ελληνική σελίδα. Αν αλλάξει ή προστεθεί ελληνικό
 κείμενο χωρίς μετάφραση, η παραγωγή σταματά και λέει ποιο λείπει. Έτσι οι δύο γλώσσες
 δεν ξεφεύγουν ποτέ η μία από την άλλη.
 
@@ -12,7 +13,7 @@
 """
 import io, json, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FILES = ['index.html', 'js/data.js', 'js/site.js', 'js/portal.js']
+FILES = ['index.html', 'js/data.js', 'js/games.js', 'js/site.js', 'js/portal.js']
 GREEK = 'α-ωΑ-ΩάέήίόύώϊϋΐΰΆΈΉΊΌΎΏ'
 RUN = re.compile(r'[^<>"\'`${}\n]*[' + GREEK + r'][^<>"\'`${}\n]*')
 DICT = os.path.join(ROOT, 'tools', 'en.json')
@@ -20,10 +21,12 @@ read = lambda rel: io.open(os.path.join(ROOT, rel), encoding='utf8').read()
 def write(rel, s):
     p = os.path.join(ROOT, rel); os.makedirs(os.path.dirname(p), exist_ok=True)
     io.open(p, 'w', encoding='utf8', newline='\n').write(s)
+ELONLY = re.compile(r'<!--el-only-->.*?<!--/el-only-->|/\*el-only\*/.*?/\*/el-only\*/', re.S)
+def src(rel): return ELONLY.sub('', read(rel))  # ό,τι έχει νόημα μόνο στα ελληνικά δεν περνά στην αγγλική
 def skip(k): return k.startswith('!--') or k.startswith('/*') or k.startswith('//')
 def runs(rel):
     seen = []
-    for m in RUN.finditer(read(rel)):
+    for m in RUN.finditer(src(rel)):
         k = m.group(0).strip()
         if not skip(k) and k not in seen: seen.append(k)
     return seen
@@ -58,7 +61,7 @@ def cmd_build():
             if skip(k): return raw
             if k not in tr: missing.append(rel + ': ' + k); return raw
             a = raw.index(k); return raw[:a] + tr[k] + raw[a + len(k):]
-        s = RUN.sub(sub, read(rel))
+        s = RUN.sub(sub, src(rel))
         if rel == 'index.html':
             for a, b in [('<html lang="el">', '<html lang="en">'), ('content="el_GR"', 'content="en_GB"'),
                          ('href="./">', 'href="../">'), ('hreflang="en" href="en/">', 'hreflang="en" href="./">'),

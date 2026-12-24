@@ -328,13 +328,8 @@
     <div><a class="back" href="#home">← Home</a>
     <p class="eyebrow">For students, parents and the curious</p>
     <h1>Play with the subjects</h1>
-    <p class="sub">Four small tools that do what we do in class: they put your hands on the material. And the <a href="#paixe">60-second quiz</a> on the home page.</p></div>
+    <p class="sub">The periodic table, and below it one box per subject with two games each. They do what we do in class: they get your hands on the material. And the <a href="#paixe">60-second quiz</a> on the home page.</p></div>
     <div class="mascot-wrap mascot-wrap--lg" id="gamesMascot"></div>
-  </div></section>
-
-  <section class="section section--tint curve-bottom" id="rizes-sec"><div class="wrap">
-    <div class="section__head section__head--row"><div><p class="eyebrow reveal">Humanities track · Ancient Greek</p><h2 class="reveal">The root of the word</h2><p class="sub reveal">Click a word you say every day and see where it comes from. Ancient Greek is not a foreign language to Greeks, it is their own, a little older.</p></div><div class="ptable__say reveal" id="rizaSay"><strong>σχολή</strong><span>Pick a word and it will tell you its story.</span></div></div>
-    <div class="chips rizes reveal" id="rizes"></div>
   </div></section>
 
   <section class="section" id="ptable-sec"><div class="wrap">
@@ -342,15 +337,52 @@
     <div class="ptable reveal" id="ptable"></div>
   </div></section>
 
-  <section class="section section--tint curve-top curve-bottom" id="lab-sec"><div class="wrap lab">
+  <section class="section section--tint curve-top curve-bottom" id="gboxes-sec"><div class="wrap">
+    <div class="section__head"><p class="eyebrow reveal">Games by subject</p><h2 class="reveal">Pick a subject</h2><p class="sub reveal">Tap a box and its two games open underneath.</p></div>
+    <div class="gboxes reveal" id="gboxes">
+      <button type="button" class="gbox gbox--violet" data-g="math" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">√x</span><strong>Mathematics</strong><small>Catch the function · Make the number</small></button>
+      <button type="button" class="gbox gbox--blue" data-g="physics" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">F=ma</span><strong>Physics</strong><small>Projectile lab · Close the circuit</small></button>
+      <button type="button" class="gbox gbox--teal" data-g="chem" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">H₂O</span><strong>Chemistry</strong><small>Balance the reaction · Acid or base?</small></button>
+      <button type="button" class="gbox gbox--orange" data-g="bio" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">DNA</span><strong>Biology</strong><small>From DNA to protein · A trip inside the cell</small></button>
+      
+      <button type="button" class="gbox gbox--orange" data-g="hist" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">1821</span><strong>History</strong><small>Put them in order · Who am I?</small></button>
+      <button type="button" class="gbox gbox--violet" data-g="latin" aria-expanded="false"><span class="gbox__sym" aria-hidden="true">SPQR</span><strong>Latin</strong><small>Decline it · Latin you already speak</small></button>
+    </div>
+  </div></section>
+
+  <div class="gset" data-g="math" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="graph"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="target"></div></div></section>
+  </div>
+  <div class="gset" data-g="physics" hidden>
+    <section class="section" id="lab-sec"><div class="wrap lab">
     <div class="lab__copy"><p class="eyebrow reveal">Physics</p><h2 class="reveal">Projectile lab</h2><p class="sub reveal">Choose an angle and a speed and hit the target. No air resistance, as in the school textbook, with g = 9.81 m/s².</p>
       <div class="lab__ctrl"><label>Angle <output id="labAngOut">45°</output><input type="range" id="labAng" min="10" max="80" value="45"></label><label>Speed <output id="labVOut">25 m/s</output><input type="range" id="labV" min="10" max="40" value="25"></label></div>
       <div class="lab__btns"><button type="button" class="btn btn--primary" id="labFire">Launch</button><span class="lab__score" id="labScore">Hits: 0</span></div>
       <p class="note" id="labHint">Range R = v²·sin(2θ)/g. Which angle gives the maximum?</p></div>
     <canvas class="lab__cv reveal" id="labCv" width="640" height="340" aria-label="Projectile simulation"></canvas>
   </div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="circuit"></div></div></section>
+  </div>
+  <div class="gset" data-g="chem" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="balance"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="ph"></div></div></section>
+  </div>
+  <div class="gset" data-g="bio" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="dna"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="cell"></div></div></section>
+  </div>
+  
+  <div class="gset" data-g="hist" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="order"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="who"></div></div></section>
+  </div>
+  <div class="gset" data-g="latin" hidden>
+    <section class="section"><div class="wrap"><div class="game" data-game="decline"></div></div></section>
+    <section class="section section--tint"><div class="wrap"><div class="game" data-game="phrases"></div></div></section>
+  </div>
 
-  <section class="section" id="moria-sec"><div class="wrap moria">
+  <section class="section section--tint curve-top" id="moria-sec"><div class="wrap moria">
     <div class="moria__copy"><p class="eyebrow reveal">The maths of the Panhellenic Exams</p><h2 class="reveal">Points calculator</h2><p class="sub reveal">Enter the grades you expect and see your points and an indicative band of departments. Entry thresholds change every year, which is why we fill in the application form together.</p>
       <div class="field"><span class="label">Field</span><div class="seg" id="moriaField">
         <input type="radio" name="field" id="mf1" value="thetiki" checked><label for="mf1">Sciences</label>
@@ -391,6 +423,7 @@
 <script src="js/data.js"></script>
 <script src="../js/config.js"></script>
 <script src="js/portal.js"></script>
+<script src="js/games.js"></script>
 <script src="js/site.js"></script>
 <script src="../js/winter.js"></script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
