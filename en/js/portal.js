@@ -45,9 +45,9 @@ window.KM_MSG = {". Ο γονέας και ο μαθητής το βλέπουν
         students: [{ id: s1, name: 'Maria P. (sample)', cls: 'Year 3 Lykeio', track: 'Humanities' }, { id: s3, name: 'Eleni S. (sample)', cls: 'Year 3 Lykeio', track: 'Humanities' }, { id: s4, name: 'Giorgos A. (sample)', cls: 'Year 3 Lykeio', track: 'Humanities' }, { id: s2, name: 'Nikos K. (sample)', cls: 'Year 2 Gymnasio', track: '' }],
         accounts: [['sofia', 'admin', 'Sofia'], ['eleni', 'admin', 'Eleni'], ['lili', 'admin', 'Lili'], ['km1001m', 'student', 'Maria P. (sample)', s1], ['km1001g', 'parent', 'Parent · Maria P. (sample)', s1], ['km1002m', 'student', 'Nikos K. (sample)', s2], ['km1002g', 'parent', 'Parent · Nikos K. (sample)', s2], ['km1003m', 'student', 'Eleni S. (sample)', s3], ['km1003g', 'parent', 'Parent · Eleni S. (sample)', s3], ['km1004m', 'student', 'Giorgos A. (sample)', s4], ['km1004g', 'parent', 'Parent · Giorgos A. (sample)', s4]]
           .map(([username, role, name, student]) => ({ id: uid(), username, role, name, student: student || null, pw: DEMO_PW, must: false })),
-        groups: [{ id: g1, name: 'Lyceum Year 3 · Ancient Greek · Group 1', subject: 'Ancient Greek', teacher: '', members: [s1, s3, s4], slots: [{ day: 1, start: '17:00', end: '18:00' }, { day: 4, start: '17:00', end: '18:00' }] },
-          { id: g2, name: 'Lyceum Year 3 · History · Group 1', subject: 'History', teacher: '', members: [s1, s3], slots: [{ day: 2, start: '18:00', end: '19:00' }] },
-          { id: g3, name: 'Gymnasium Year 2 · Mathematics', subject: 'Maths', teacher: '', members: [s2], slots: [{ day: 3, start: '16:00', end: '17:00' }, { day: 5, start: '16:00', end: '17:00' }] }],
+        groups: [{ id: g1, name: 'Year 3 Lykeio · Ancient Greek · Group 1', subject: 'Ancient Greek', teacher: '', members: [s1, s3, s4], slots: [{ day: 1, start: '17:00', end: '18:00' }, { day: 4, start: '17:00', end: '18:00' }] },
+          { id: g2, name: 'Year 3 Lykeio · History · Group 1', subject: 'History', teacher: '', members: [s1, s3], slots: [{ day: 2, start: '18:00', end: '19:00' }] },
+          { id: g3, name: 'Year 2 Gymnasio · Mathematics', subject: 'Maths', teacher: '', members: [s2], slots: [{ day: 3, start: '16:00', end: '17:00' }, { day: 5, start: '16:00', end: '17:00' }] }],
         exams: [X(g1, '2026-09-26', 'Ancient Greek', 'Unseen text', [[s1, 12.5, 'Syntax needs work: go over subordinate clauses again.', true], [s3, 15, 'Steady translation.'], [s4, 10.5, 'Vocabulary needs revision.']], true),
           X(g2, '2026-10-10', 'History', 'Chapter 1', [[s1, 14, 'Good knowledge; keep the answers on the sources shorter.'], [s3, 16.5, '']], true),
           X(g1, '2026-10-24', 'Ancient Greek', 'Taught text', [[s1, 15, 'Very good interpretation.', true], [s3, 14, ''], [s4, 12, 'Better than last time.']], true),
@@ -296,7 +296,7 @@ window.KM_MSG = {". Ο γονέας και ο μαθητής το βλέπουν
     cur = null; O = await api('km_admin_overview'); const o = O, n = editNews ? o.news.find(x => x.id === editNews) : null;
     const panel = tab === 'groups' ? `
         <section class="pc"><h2>New group</h2><form class="pt-form" data-form="add-group" novalidate>
-          <label>Group name<input name="name" required maxlength="80" autocomplete="off" placeholder="e.g. Lyceum Year 3 · Ancient Greek · Group 1"></label>
+          <label>Group name<input name="name" required maxlength="80" autocomplete="off" placeholder="e.g. Year 3 Lykeio · Ancient Greek · Group 1"></label>
           <div class="pt-row2"><label>Subject<input name="subject" list="ptSubjects" maxlength="60">${subjectList}</label><label>Teacher (optional)<input name="teacher" maxlength="80" autocomplete="off"></label></div>
           <p class="pt-err" data-err hidden></p>
           <button class="btn btn--primary" type="submit">Create group</button>
